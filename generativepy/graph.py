@@ -83,8 +83,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.start = start
-        return self
+        pass
 
     def of_extent(self, extent):
         '''
@@ -96,8 +95,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.extent = extent
-        return self
+        pass
 
     def with_feature_scale(self, scale):
         '''
@@ -110,8 +108,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.featurescale = scale
-        return self
+        pass
 
     def with_divisions(self, divisions):
         '''
@@ -123,8 +120,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.divisions = divisions
-        return self
+        pass
 
     def with_axis_positions(self, x_axis_pos, y_axis_pos):
         '''
@@ -139,14 +135,10 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.x_axis_pos = x_axis_pos
-        self.appearance.y_axis_pos = y_axis_pos
-        return self
+        pass
 
     def with_division_formatters(self, x_div_formatter=None, y_div_formatter=None):
-        self.appearance.x_div_formatter = x_div_formatter
-        self.appearance.y_div_formatter = y_div_formatter
-        return self
+        pass
 
     def with_subdivisions(self, factor):
         '''
@@ -158,9 +150,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.subdivisions = True
-        self.appearance.subdivisionfactor = factor
-        return self
+        pass
 
     def with_border(self, has_border):
         '''
@@ -172,8 +162,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.border = has_border
-        return self
+        pass
 
     def with_ticklabeloffset(self, ticklabeloffset):
         '''
@@ -189,8 +178,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.ticklabeloffset = ticklabeloffset
-        return self
+        pass
 
     def background(self, pattern):
         '''
@@ -202,8 +190,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.background = FillParameters(pattern)
-        return self
+        pass
 
     def text_color(self, pattern):
         '''
@@ -215,8 +202,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.textcolor = pattern
-        return self
+        pass
 
     def text_style(self, font="arial", weight=FONT_WEIGHT_BOLD, slant=FONT_SLANT_NORMAL, size=15):
         '''
@@ -231,8 +217,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.fontparams = FontParameters(font, weight, slant, size)
-        return self
+        pass
 
     def axis_linestyle(self, pattern=Color(0), line_width=None, dash=None, cap=None, join=None, miter_limit=None):
         '''
@@ -249,8 +234,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.axislines = StrokeParameters(pattern, line_width, dash, cap, join, miter_limit)
-        return self
+        pass
 
     def division_linestyle(self, pattern=Color(0), line_width=None, dash=None, cap=None, join=None, miter_limit=None):
         '''
@@ -267,8 +251,7 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.divlines = StrokeParameters(pattern, line_width, dash, cap, join, miter_limit)
-        return self
+        pass
 
     def subdivision_linestyle(self, pattern=Color(0), line_width=None, dash=None, cap=None, join=None, miter_limit=None):
         '''
@@ -285,132 +268,28 @@ class Axes:
         Returns:
             self
         '''
-        self.appearance.subdivlines = StrokeParameters(pattern, line_width, dash, cap, join, miter_limit)
-        return self
+        pass
 
     def draw(self):
         '''
         Draw the axes
         '''
-
-        self.ctx.new_path()
-        # Get the text height using the selected font. This is used to control text offset and other sizes.
-        _, self.appearance.text_height = Text(self.ctx).of('0', (0, 0)) \
-            .font(self.appearance.fontparams.font,
-                  self.appearance.fontparams.weight,
-                  self.appearance.fontparams.slant) \
-            .size(self.appearance.fontparams.size * self.appearance.featurescale) \
-            .get_size()
-        self.clip()
-        self._draw_background()
-        if self.appearance.subdivisions:
-            self._draw_subdivlines()
-        self._draw_divlines()
-        self.unclip()
-        self._draw_axes()
-        if self.appearance.border:
-            self._draw_border()
+        pass
 
     def _draw_background(self):
-        self.appearance.background.apply(self.ctx)
-        self.ctx.rectangle(self.position[0], self.position[1], self.width, self.height)
-        self.ctx.fill()
+        pass
 
     def _draw_border(self):
-        params = copy.copy(self.appearance.axislines)
-        params.line_width *= self.appearance.featurescale
-        params.apply(self.ctx)
-        self.ctx.rectangle(self.position[0], self.position[1], self.width, self.height)
-        self.ctx.stroke()
+        pass
 
     def _draw_divlines(self):
-        params = copy.copy(self.appearance.divlines)
-        params.line_width *= self.appearance.featurescale
-        params.apply(self.ctx)
-        for p in self._get_divs(self.appearance.start [0], self.appearance.extent[0], self.appearance.divisions[0]):
-            self.ctx.move_to(*self.transform_from_graph((p, self.appearance.start [1])))
-            self.ctx.line_to(*self.transform_from_graph((p, self.appearance.start [1] + self.appearance.extent[1])))
-        for p in self._get_divs(self.appearance.start [1], self.appearance.extent[1], self.appearance.divisions[1]):
-            self.ctx.move_to(*self.transform_from_graph((self.appearance.start [0], p)))
-            self.ctx.line_to(*self.transform_from_graph((self.appearance.start [0] + self.appearance.extent[0], p)))
-        self.ctx.stroke()
+        pass
 
     def _draw_subdivlines(self):
-        params = copy.copy(self.appearance.subdivlines)
-        params.line_width *= self.appearance.featurescale
-        params.apply(self.ctx)
-        for p in self._get_subdivs(self.appearance.start [0], self.appearance.extent[0], self.appearance.divisions[0], self.appearance.subdivisionfactor[0]):
-            self.ctx.move_to(*self.transform_from_graph((p, self.appearance.start [1])))
-            self.ctx.line_to(*self.transform_from_graph((p, self.appearance.start [1] + self.appearance.extent[1])))
-        for p in self._get_subdivs(self.appearance.start [1], self.appearance.extent[1], self.appearance.divisions[1], self.appearance.subdivisionfactor[1]):
-            self.ctx.move_to(*self.transform_from_graph((self.appearance.start [0], p)))
-            self.ctx.line_to(*self.transform_from_graph((self.appearance.start [0] + self.appearance.extent[0], p)))
-        self.ctx.stroke()
+        pass
 
     def _draw_axes(self):
-        line_params = copy.copy(self.appearance.axislines)
-        line_params.line_width *= self.appearance.featurescale
-
-        xoffset = self.appearance.text_height / self.appearance.ticklabeloffset
-        yoffset = self.appearance.text_height / self.appearance.ticklabeloffset
-
-        has_origin_marker = self.appearance.x_axis_pos == AXIS_ZERO and self.appearance.y_axis_pos == AXIS_ZERO
-
-        self.clip_x()
-        tick_direction = -1 if self.appearance.x_axis_pos == AXIS_MAX else 1
-        tick_align = (drawing.RIGHT, drawing.BOTTOM) if self.appearance.x_axis_pos == AXIS_MAX else (drawing.RIGHT, drawing.TOP)
-        if self.appearance.x_axis_pos != AXIS_NONE:
-            axis_line_pos = 0 if self.appearance.x_axis_pos == AXIS_ZERO else self.appearance.start[1] if self.appearance.x_axis_pos == AXIS_MIN else self.appearance.start[1] + self.appearance.extent[1]
-            line_params.apply(self.ctx)
-            self.ctx.move_to(*self.transform_from_graph((self.appearance.start[0], axis_line_pos)))
-            self.ctx.line_to(*self.transform_from_graph((self.appearance.start[0] + self.appearance.extent[0], axis_line_pos)))
-            self.ctx.stroke()
-            for p in self._get_divs(self.appearance.start [0], self.appearance.extent[0], self.appearance.divisions[0]):
-                if abs(p)>0.001 or not has_origin_marker:
-                    position = self.transform_from_graph((p, axis_line_pos))
-                    pstr = self._format_div(p, self.appearance.divisions[0], self.appearance.x_div_formatter)
-                    Text(self.ctx).of(pstr, (position[0] - xoffset, position[1] + yoffset*tick_direction)) \
-                        .font(self.appearance.fontparams.font, self.appearance.fontparams.weight,
-                              self.appearance.fontparams.slant) \
-                        .size(self.appearance.fontparams.size*self.appearance.featurescale) \
-                        .align(*tick_align).fill(self.appearance.textcolor)
-                    line_params.apply(self.ctx)
-                    self.ctx.new_path()
-                    self.ctx.move_to(position[0], position[1])
-                    self.ctx.line_to(position[0], position[1] + yoffset*tick_direction)
-                    self.ctx.stroke()
-        self.unclip()
-
-        self.clip_y()
-        tick_direction = -1 if self.appearance.y_axis_pos == AXIS_MAX else 1
-        tick_align = (drawing.LEFT, drawing.TOP) if self.appearance.y_axis_pos == AXIS_MAX else (drawing.RIGHT, drawing.TOP)
-        if self.appearance.y_axis_pos != AXIS_NONE:
-            axis_line_pos = 0 if self.appearance.y_axis_pos == AXIS_ZERO else self.appearance.start[0] if self.appearance.y_axis_pos == AXIS_MIN else self.appearance.start[0] + self.appearance.extent[0]
-            line_params.apply(self.ctx)
-            self.ctx.move_to(*self.transform_from_graph((axis_line_pos, self.appearance.start[1])))
-            self.ctx.line_to(*self.transform_from_graph((axis_line_pos, self.appearance.start[1] + self.appearance.extent[1])))
-            self.ctx.stroke()
-            for p in self._get_divs(self.appearance.start [1], self.appearance.extent[1], self.appearance.divisions[1]):
-                if abs(p)>0.001 or not has_origin_marker:
-                    position = self.transform_from_graph((axis_line_pos, p))
-                    pstr = self._format_div(p, self.appearance.divisions[1], self.appearance.y_div_formatter)
-                    Text(self.ctx).of(pstr, (position[0] - xoffset*tick_direction, position[1] + yoffset)) \
-                        .font(self.appearance.fontparams.font, self.appearance.fontparams.weight,
-                              self.appearance.fontparams.slant) \
-                        .size(self.appearance.fontparams.size*self.appearance.featurescale) \
-                        .align(*tick_align).fill(self.appearance.textcolor)
-                    line_params.apply(self.ctx)
-                    self.ctx.new_path()
-                    self.ctx.move_to(position[0], position[1])
-                    self.ctx.line_to(position[0] - xoffset*tick_direction, position[1])
-                    self.ctx.stroke()
-        self.unclip()
-
-        if has_origin_marker:
-            line_params.apply(self.ctx)
-            self.ctx.new_path()
-            self.ctx.arc(*self.transform_from_graph((0, 0)), self.appearance.text_height/1.1, 0, 2 * math.pi)
-            self.ctx.stroke()
+        pass
 
 
     def clip_x(self):
@@ -418,40 +297,29 @@ class Axes:
         Set the clip region to width of the axes area.
         The height clip allows a region above and below the graph to be painted
         '''
-        self.ctx.rectangle(self.position[0], self.position[1] - self.height, self.width, 3*self.height)
-        self.ctx.save()
-        self.ctx.clip()
+        pass
 
     def clip_y(self):
         '''
         Set the clip region to height of the axes area.
         The width clip allows a region toe the left and right of the graph to be painted
         '''
-        self.ctx.rectangle(self.position[0] - self.width, self.position[1], 3*self.width, self.height)
-        self.ctx.save()
-        self.ctx.clip()
+        pass
 
     def clip(self):
         '''
         Set the clip region to the axes area.
         '''
-        self.ctx.rectangle(*self.position, self.width, self.height)
-        self.ctx.save()
-        self.ctx.clip()
+        pass
 
     def unclip(self):
         '''
         Undo a previous clip()
         '''
-        self.ctx.restore()
+        pass
 
     def _get_divs(self, start, extent, div):
-        divs = []
-        n = math.ceil(start/div)*div
-        while n <= start + extent:
-            divs.append(n)
-            n += div
-        return divs
+        pass
 
     def _contains(self, values, value, tolerance):
         '''
@@ -465,21 +333,10 @@ class Axes:
         Returns:
             Result
         '''
-        for v in values:
-            if abs(value - v) < tolerance:
-                return True
-        return False
+        pass
 
     def _get_subdivs(self, start, extent, div, factor):
-        subdiv = div/factor
-        divs = self._get_divs(start, extent, div)
-        subdivs = []
-        n = math.ceil(start/subdiv)*subdiv
-        while n <= start + extent:
-            if not self._contains(divs, subdiv, extent/100000):
-                subdivs.append(n)
-            n += subdiv
-        return subdivs
+        pass
 
     def _format_div(self, value, div, formatter):
         """
@@ -495,12 +352,7 @@ class Axes:
         Returns:
             String representation of the value
         """
-        if formatter:
-            return formatter(value, div)
-
-        if isinstance(value, int):
-            return str(value)
-        return str(round(value*1000)/1000)
+        pass
 
     def transform_from_graph(self, point):
         '''
@@ -512,24 +364,7 @@ class Axes:
         Returns:
             User space vector
         '''
-
-        def _transform_point(point): # Transform a single point
-            if not (hasattr(point, "__getitem__") and hasattr(point, "__iter__") and hasattr(point, "__len__")):
-                raise TypeError("point must be a List, Tuple or Vector")
-            if len(point) != 2:
-                raise ValueError("point must have 2 elements")
-            x = ((point[0] - self.appearance.start [0]) * self.width / self.appearance.extent[0]) + self.position[0]
-            y = self.height + self.position[1] - ((point[1] - self.appearance.start [1]) * self.height / self.appearance.extent[1])
-            return V(x, y)
-
-        if not (hasattr(point, "__getitem__") and hasattr(point, "__iter__") and hasattr(point, "__len__")):
-            raise TypeError("point must be a List, Tuple or Vector")
-        if len(point) > 0 and isinstance(point[0], (int, float)):
-            # If there is at least one element and it is a number, assume it is a single point
-            return _transform_point(point)
-        else:
-            # All other cases assume it is a list of (zero or more) points
-            return [_transform_point(p) for p in point]
+        pass
 
 
 class Plot(Shape):
@@ -544,18 +379,7 @@ class Plot(Shape):
         self.closed = False
 
     def add(self):
-        self._do_path_()
-        first = True
-        for p in self.points:
-            if first:
-                if not self.extend:
-                    self.ctx.move_to(*p)
-                first = False
-            else:
-                self.ctx.line_to(*p)
-        if self.closed or self.final_close:
-            self.ctx.close_path()
-        return self
+        pass
 
     def stroke(self, pattern=None, line_width=2, dash=None, cap=None, join=None, miter_limit=None):
         '''
@@ -573,7 +397,7 @@ class Plot(Shape):
         Returns:
             self
         '''
-        super().stroke(pattern, line_width, dash, cap, join, miter_limit)
+        pass
 
 
     def of_function(self, fn, extent=None, precision=100, close=()):
@@ -590,17 +414,7 @@ class Plot(Shape):
         Returns:
             self
         '''
-        self.points = []
-        start = self.axes.appearance.start[0]
-        end = self.axes.appearance.start[0] + self.axes.appearance.extent[0]
-        if extent:
-            start = max(start, extent[0])
-            end = min(end, extent[1])
-        self.points += [self.axes.transform_from_graph((x, fn(x))) for x in np.linspace(start, end, precision)]
-        if close:
-            self.points += [self.axes.transform_from_graph(p) for p in close]
-            self.closed = True
-        return self
+        pass
 
     def of_xy_function(self, fn, extent=None, precision=100, close=()):
         '''
@@ -616,17 +430,7 @@ class Plot(Shape):
         Returns:
             self
         '''
-        self.points = []
-        start = self.axes.appearance.start[1]
-        end = self.axes.appearance.start[1] + self.axes.appearance.extent[1]
-        if extent:
-            start = max(start, extent[0])
-            end = min(end, extent[1])
-        self.points += [self.axes.transform_from_graph((fn(y), y)) for y in np.linspace(start, end, precision)]
-        if close:
-            self.points += [self.axes.transform_from_graph(p) for p in close]
-            self.closed = True
-        return self
+        pass
 
     def of_polar_function(self, fn, extent=(0, 2*math.pi), precision=100, close=()):
         '''
@@ -642,14 +446,7 @@ class Plot(Shape):
         Returns:
             self
         '''
-        self.points = []
-        for theta in np.linspace(extent[0], extent[1], precision):
-            r = fn(theta)
-            self.points.append(self.axes.transform_from_graph((r*math.cos(theta), r*math.sin(theta))))
-        if close:
-            self.points += [self.axes.transform_from_graph(p) for p in close]
-            self.closed = True
-        return self
+        pass
 
     def of_parametric_function(self, fx, fy, extent=(0, 1), precision=100, close=()):
         '''
@@ -666,15 +463,7 @@ class Plot(Shape):
         Returns:
             self
         '''
-        self.points = []
-        for t in np.linspace(extent[0], extent[1], precision):
-            x = fx(t)
-            y = fy(t)
-            self.points.append(self.axes.transform_from_graph((x, y)))
-        if close:
-            self.points += [self.axes.transform_from_graph(p) for p in close]
-            self.closed = True
-        return self
+        pass
 
 
 class Scatter:
@@ -710,9 +499,7 @@ class Scatter:
         Returns:
             self
         """
-        self.line_style = style
-        self.stroke_params = StrokeParameters(pattern, line_width, dash, cap, join, miter_limit)
-        return self
+        pass
 
     def with_point_style(self, size, style=POINT_CIRCLE, pattern=Color(0), fill_rule=WINDING):
         """
@@ -726,10 +513,7 @@ class Scatter:
         Returns:
             self
         """
-        self.point_style = style
-        self.point_size = size
-        self.fill = FillParameters(pattern, fill_rule)
-        return self
+        pass
 
     def plot(self, x_values, y_values):
         '''
@@ -743,17 +527,7 @@ class Scatter:
         Returns:
             self
         '''
-
-        points = [self.axes.transform_from_graph((x, y)) for x, y in zip(x_values, y_values)]
-        if self.line_style == SCATTER_CONNECTED:
-            Polygon(self.ctx).of_points(points).open().stroke(self.stroke_params)
-        if self.line_style == SCATTER_STALK:
-            bases = [self.axes.transform_from_graph((x, 0)) for x in x_values]
-            for p, b in zip(points, bases):
-                Line(self.ctx).of_start_end(b, p).stroke(self.stroke_params)
-        for p in points:
-            Circle(self.ctx).of_center_radius(p, self.point_size).fill(self.fill.pattern, self.fill.fill_rule)
-        return self
+        pass
 
 
 

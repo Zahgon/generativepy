@@ -41,11 +41,7 @@ def print_stats(array, title='stats'):
         array: NumPy array - the image data.
         title: str - the title to display (defaults to `stats`)
     """
-    print(title)
-    print('Min:', np.min(array))
-    print('Max:', np.max(array))
-    print('Mean:', np.mean(array))
-    print('Median:', np.median(array))
+    pass
 
 
 def print_histogram(array, title='histogram', bins=10):
@@ -64,9 +60,4 @@ def print_histogram(array, title='histogram', bins=10):
         title: str - the title to display (defaults to `histogram`).
         bins: int - the number of bins in the histogram (defaults to 10).
     """
-
-
-    data = np.histogram(array, bins)
-    print(title)
-    for count, bin in zip(*data):
-        print(bin, count)
+    pass

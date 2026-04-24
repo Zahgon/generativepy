@@ -55,7 +55,7 @@ class Pattern:
         Returns:
             Pycairo pattern object
         """
-        return self.pattern
+        pass
 
 
 class LinearGradient(Pattern):
@@ -80,9 +80,7 @@ class LinearGradient(Pattern):
         Returns:
             self
         """
-        self.start = start
-        self.end = end
-        return self
+        pass
 
     def with_start_end(self, color1, color2):
         """
@@ -96,8 +94,7 @@ class LinearGradient(Pattern):
         Returns:
             self
         """
-        self.stops = [(0, color1), (1, color2)]
-        return self
+        pass
 
     def with_stops(self, stops):
         """
@@ -110,8 +107,7 @@ class LinearGradient(Pattern):
         Returns:
             self
         """
-        self.stops = [(pos, color) for pos, color in stops]
-        return self
+        pass
 
     def build(self):
         """
@@ -121,10 +117,7 @@ class LinearGradient(Pattern):
         Returns:
             self
         """
-        self.pattern = cairo.LinearGradient(self.start[0], self.start[1], self.end[0], self.end[1])
-        for position, color in self.stops:
-            self.pattern.add_color_stop_rgba(position, color.r, color.g, color.b, color.a)
-        return self
+        pass
 
 
 @dataclass
@@ -160,15 +153,7 @@ class FillParameters:
         Args:
             ctx: The context to apply the settings to.
         """
-        if isinstance(self.pattern, Color):
-            ctx.set_source_rgba(*self.pattern)
-        else:
-            ctx.set_source(self.pattern.get_pattern())
-
-        if self.fill_rule == WINDING:
-            ctx.set_fill_rule(cairo.FillRule.WINDING)
-        else:
-            ctx.set_fill_rule(cairo.FillRule.EVEN_ODD)
+        pass
 
 
 @dataclass
@@ -233,30 +218,7 @@ class StrokeParameters:
         Args:
             ctx: The context to apply the settings to.
         """
-        if isinstance(self.pattern, Color):
-            ctx.set_source_rgba(*self.pattern)
-        else:
-            ctx.set_source(self.pattern.get_pattern())
-
-        ctx.set_line_width(self.line_width)
-
-        ctx.set_dash(self.dash)
-
-        if self.cap == ROUND:
-            ctx.set_line_cap(cairo.LineCap.ROUND)
-        elif self.cap == BUTT:
-            ctx.set_line_cap(cairo.LineCap.BUTT)
-        else:
-            ctx.set_line_cap(cairo.LineCap.SQUARE)
-
-        if self.join == ROUND:
-            ctx.set_line_join(cairo.LineJoin.ROUND)
-        elif self.join == BEVEL:
-            ctx.set_line_join(cairo.LineJoin.BEVEL)
-        else:
-            ctx.set_line_join(cairo.LineJoin.MITER)
-
-        ctx.set_miter_limit(self.miter_limit)
+        pass
 
 
 @dataclass
@@ -286,18 +248,7 @@ class FontParameters:
         Args:
             ctx: The context to apply the settings to.
         """
-        c_weight = cairo.FONT_WEIGHT_NORMAL
-        if self.weight == FONT_WEIGHT_BOLD:
-            c_weight = cairo.FONT_WEIGHT_BOLD
-
-        c_slant = cairo.FONT_SLANT_NORMAL
-        if self.slant == FONT_SLANT_ITALIC:
-            c_slant = cairo.FONT_SLANT_ITALIC
-        elif self.slant == FONT_SLANT_OBLIQUE:
-            c_slant = cairo.FONT_SLANT_OBLIQUE
-
-        ctx.select_font_face(self.font, c_slant, c_weight)
-        ctx.set_font_size(self.size)
+        pass
 
 
 class Shape():
@@ -342,10 +293,7 @@ class Shape():
         Returns:
             self
         """
-        self.sub_path = True
-        self.extend = True
-        self.final_close = close
-        return self
+        pass
 
     def as_sub_path(self):
         """
@@ -358,12 +306,10 @@ class Shape():
         Returns:
             self
         """
-        self.sub_path = True
-        return self
+        pass
 
     def _do_path_(self):
-        if not self.sub_path:
-            self.ctx.new_path()
+        pass
 
     def add(self):
         """
@@ -391,17 +337,7 @@ class Shape():
         Returns:
             self
         """
-        if not self.added:
-            self.add()
-            self.added = True
-
-        if isinstance(pattern, FillParameters):
-            pattern.apply(self.ctx)
-        else:
-            FillParameters(pattern, fill_rule).apply(self.ctx)
-
-        self.ctx.fill_preserve()
-        return self
+        pass
 
     def stroke(self, pattern=Color(0), line_width=1, dash=None, cap=SQUARE, join=MITER, miter_limit=None):
         """
@@ -421,26 +357,14 @@ class Shape():
         Returns:
             self
         """
-        if not self.added:
-            self.add()
-            self.added = True
-
-        if isinstance(pattern, StrokeParameters):
-            pattern.apply(self.ctx)
-        else:
-            StrokeParameters(pattern, line_width, dash, cap, join, miter_limit).apply(self.ctx)
-
-        self.ctx.stroke_preserve()
-        return self
+        pass
 
     # Deprecated, use fill() and stroke()
     def fill_stroke(self, fill_color, stroke_color, line_width=1):
         """
         Deprecated. Use `fill` followed by `stroke.
         """
-        self.fill(fill_color)
-        self.stroke(stroke_color, line_width)
-        return self
+        pass
 
     def clip(self):
         """
@@ -462,10 +386,7 @@ class Shape():
         Returns:
             The old context.
         """
-        if not self.added:
-            self.add()
-            self.added = True
-        return self.ctx.clip_preserve()
+        pass
 
     def path(self):
         """
@@ -491,10 +412,7 @@ class Shape():
         Returns:
             The current path
         """
-        if not self.added:
-            self.add()
-            self.added = True
-        return self.ctx.copy_path_flat()
+        pass
 
 
 class Path(Shape):
@@ -511,10 +429,7 @@ class Path(Shape):
         self.height = 0
 
     def add(self):
-        self._do_path_()
-        if self.path:
-            self.ctx.append_path(self.path)
-        return self
+        pass
 
     def of(self, path):
         """
@@ -541,8 +456,7 @@ class Path(Shape):
         Returns:
             self
         """
-        self.path = path
-        return self
+        pass
 
 class Rectangle(Shape):
     """
@@ -557,9 +471,7 @@ class Rectangle(Shape):
         self.height = 0
 
     def add(self):
-        self._do_path_()
-        self.ctx.rectangle(self.x, self.y, self.width, self.height)
-        return self
+        pass
 
     def of_corner_size(self, corner, width, height):
         """
@@ -574,18 +486,14 @@ class Rectangle(Shape):
         Returns:
             self
         """
-        self.x = corner[0]
-        self.y = corner[1]
-        self.width = width
-        self.height = height
-        return self
+        pass
 
 
 def rectangle(ctx, corner, width, height):
     """
     Deprecated, use `Rectangle` class instead
     """
-    Rectangle(ctx).of_corner_size(corner, width, height).add()
+    pass
 
 
 class Square(Shape):
@@ -600,9 +508,7 @@ class Square(Shape):
         self.width = 0
 
     def add(self):
-        self._do_path_()
-        self.ctx.rectangle(self.x, self.y, self.width, self.width)
-        return self
+        pass
 
     def of_corner_size(self, corner, width):
         """
@@ -615,17 +521,14 @@ class Square(Shape):
         Returns:
             self
         """
-        self.x = corner[0]
-        self.y = corner[1]
-        self.width = width
-        return self
+        pass
 
 
 def square(ctx, corner, width):
     """
     Deprecated, use `Square` class instead
     """
-    Square(ctx).of_corner_size(corner, width).add()
+    pass
 
 
 class Triangle(Shape):
@@ -640,12 +543,7 @@ class Triangle(Shape):
         self.c = (0, 0)
 
     def add(self):
-        self._do_path_()
-        self.ctx.move_to(*self.a)
-        self.ctx.line_to(*self.b)
-        self.ctx.line_to(*self.c)
-        self.ctx.close_path()
-        return self
+        pass
 
     def of_corners(self, a, b, c):
         """
@@ -659,17 +557,14 @@ class Triangle(Shape):
         Returns:
             self
         """
-        self.a = a
-        self.b = b
-        self.c = c
-        return self
+        pass
 
 
 def triangle(ctx, a, b, c):
     """
     Deprecated, use `Triangle` class instead
     """
-    Triangle(ctx).of_corners(a, b, c).add()
+    pass
 
 
 class Text(Shape):
@@ -692,54 +587,21 @@ class Text(Shape):
         self._offset = (0, 0)
 
     def add(self):
-        self._do_path_()
-        FontParameters(font=self._font, size=self._size, weight=self._weight, slant=self._slant).apply(self.ctx)
-
-        x, y = self.position
-        x += self._offset[0]
-        y += self._offset[1]
-        xb, yb, width, height, _, dy = self.ctx.text_extents(self.text)
-
-        x -= xb
-        if self.alignx == CENTER:
-            x -= width / 2
-        elif self.alignx == RIGHT:
-            x -= width
-
-        if self.aligny == CENTER:
-            dy = -yb / 2
-        elif self.aligny == BOTTOM:
-            dy = -(yb + height)
-        elif self.aligny == TOP:
-            dy = -yb
-
-        if self._flip:
-            self.ctx.move_to(x, y - dy)
-            self.ctx.save()
-            self.ctx.scale(1, -1)
-            self.ctx.text_path(self.text)
-            self.ctx.restore()
-        else:
-            self.ctx.move_to(x, y + dy)
-            self.ctx.text_path(self.text)
-        return self
+        pass
 
     def get_metrics(self):
         """
         Get the metrics of the text. This is a tuple (x_bearing, y_bearing, width, height, x_advance, y_advance), see the Pycairo
         documentation for a description of those terms
         """
-        FontParameters(font=self._font, size=self._size, weight=self._weight, slant=self._slant).apply(self.ctx)
-        return self.ctx.text_extents(self.text)
+        pass
 
     def get_size(self):
         """
         Get the size of the text. This is a tuple (width, height) giving the width and height of the part of the page
         marked by the text, in user units.
         """
-        FontParameters(font=self._font, size=self._size, weight=self._weight, slant=self._slant).apply(self.ctx)
-        extents = self.ctx.text_extents(self.text)
-        return extents[2], extents[3]
+        pass
 
     def of(self, text, position):
         """
@@ -753,9 +615,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.text = text
-        self.position = position
-        return self
+        pass
 
     def font(self, font, weight=None, slant=None):
         """
@@ -770,10 +630,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self._font = font
-        self._weight = weight
-        self._slant = slant
-        return self
+        pass
 
     def size(self, size):
         """
@@ -787,8 +644,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self._size = size
-        return self
+        pass
 
     def align(self, alignx, aligny):
         """
@@ -814,9 +670,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.alignx = alignx
-        self.aligny = aligny
-        return self
+        pass
 
     def align_left(self):
         """
@@ -825,8 +679,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.alignx = LEFT
-        return self
+        pass
 
     def align_center(self):
         """
@@ -835,8 +688,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.alignx = CENTER
-        return self
+        pass
 
     def align_right(self):
         """
@@ -845,8 +697,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.alignx = RIGHT
-        return self
+        pass
 
     def align_bottom(self):
         """
@@ -855,8 +706,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.aligny = BOTTOM
-        return self
+        pass
 
     def align_baseline(self):
         """
@@ -865,8 +715,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.aligny = BASELINE
-        return self
+        pass
 
     def align_middle(self):
         """
@@ -875,8 +724,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.aligny = MIDDLE
-        return self
+        pass
 
     def align_top(self):
         """
@@ -885,8 +733,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self.aligny = TOP
-        return self
+        pass
 
     def flip(self):
         """
@@ -895,8 +742,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self._flip = True
-        return self
+        pass
 
     def offset(self, x=0, y=0):
         """
@@ -920,8 +766,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self._offset = (x, y)
-        return self
+        pass
 
     def offset_angle(self, angle, distance):
         """
@@ -938,8 +783,7 @@ class Text(Shape):
         Returns:
             self
         """
-        self._offset = V.polar(distance, angle)
-        return self
+        pass
 
     def offset_towards(self, point, distance):
         """
@@ -955,10 +799,7 @@ class Text(Shape):
         Returns:
             self
         """
-        direction = V(point) - V(self.position)
-        unit = direction.unit
-        self._offset = (distance*unit.x, distance*unit.y)
-        return self
+        pass
 
 
 
@@ -966,19 +807,7 @@ def text(ctx, txt, x, y, font=None, size=None, weight=None, slant=None, color=No
     """
     Deprecated, use `Text` class instead
     """
-    shape = Text(ctx).of(txt, (x, y)).align(alignx, aligny)
-    if font:
-        shape = shape.font(font, weight, slant)
-    if size:
-        shape = shape.size(size)
-    if flip:
-        shape = shape.flip()
-
-    if color:
-        ctx.set_source_rgba(*color)
-
-    shape.add()
-    ctx.fill()
+    pass
 
 
 class Line(Shape):
@@ -1004,29 +833,15 @@ class Line(Shape):
     def _get_start(self):
         # Get the effective start position for a full LINE
         # If this is a segment, ray or zero length line just return the normal start point
-        if self.extent_type == SEGMENT or self.extent_type == RAY or self.start == self.end:
-            return self.start
-        # Get the line angle and extend backward to infinity
-        angle = math.atan2(self.end[1] - self.start[1], self.end[0] - self.start[0])
-        return self.start[0] - math.cos(angle)*self.infinity, self.start[1] - math.sin(angle)*self.infinity
+        pass
 
     def _get_end(self):
         # Get the effective end position for a full LINE or RAY
         # If this is a segment, zero length line just return the normal start point
-        if self.extent_type == SEGMENT or self.start == self.end:
-            return self.end
-        # Get the line angle and extend backward to infinity
-        angle = math.atan2(self.end[1] - self.start[1], self.end[0] - self.start[0])
-        return self.start[0] + math.cos(angle)*self.infinity, self.start[1] + math.sin(angle)*self.infinity
+        pass
 
     def add(self):
-        self._do_path_()
-        if not self.extend:
-            self.ctx.move_to(*self._get_start())
-        self.ctx.line_to(*self._get_end())
-        if self.final_close:
-            self.ctx.close_path()
-        return self
+        pass
 
     def of_start_end(self, start, end):
         """
@@ -1039,9 +854,7 @@ class Line(Shape):
         Returns:
             self
         """
-        self.start = start
-        self.end = end
-        return self
+        pass
 
     def of_end(self, end):
         """
@@ -1054,9 +867,7 @@ class Line(Shape):
         Returns:
             self
         """
-        self.start = (0, 0)
-        self.end = end
-        return self
+        pass
 
     def as_line(self, infinity=None):
         """
@@ -1069,10 +880,7 @@ class Line(Shape):
         Returns:
             self
         """
-        self.extent_type = LINE
-        if infinity:
-            self.infinity = infinity
-        return self
+        pass
 
     def as_ray(self, infinity=None):
         """
@@ -1085,10 +893,7 @@ class Line(Shape):
         Returns:
             self
         """
-        self.extent_type = RAY
-        if infinity:
-            self.infinity = infinity
-        return self
+        pass
 
     def as_segment(self, infinity=None):
         """
@@ -1101,10 +906,7 @@ class Line(Shape):
         Returns:
             self
         """
-        self.extent_type = SEGMENT
-        if infinity:
-            self.infinity = infinity
-        return self
+        pass
 
     def as_type(self, extent_type, infinity=None):
         """
@@ -1118,17 +920,14 @@ class Line(Shape):
         Returns:
             self
         """
-        self.extent_type = extent_type
-        if infinity:
-            self.infinity = infinity
-        return self
+        pass
 
 
 def line(ctx, start, end):
     """
     Deprecated, use `Line` class instead
     """
-    Line(ctx).of_start_end(start, end).add()
+    pass
 
 
 class Bezier(Shape):
@@ -1144,13 +943,7 @@ class Bezier(Shape):
         self.d = (0, 0)
 
     def add(self):
-        self._do_path_()
-        if not self.extend:
-            self.ctx.move_to(*self.a)
-        self.ctx.curve_to(*self.b, *self.c, *self.d)
-        if self.final_close:
-            self.ctx.close_path()
-        return self
+        pass
 
     def of_abcd(self, a, b, c, d):
         """
@@ -1164,11 +957,7 @@ class Bezier(Shape):
         Returns:
             self
         """
-        self.a = a
-        self.b = b
-        self.c = c
-        self.d = d
-        return self
+        pass
 
     def of_bcd(self, b, c, d):
         """
@@ -1184,11 +973,7 @@ class Bezier(Shape):
         Returns:
             self
         """
-        self.a = (0, 0)
-        self.b = b
-        self.c = c
-        self.d = d
-        return self
+        pass
 
 
 class Polygon(Shape):
@@ -1208,21 +993,7 @@ class Polygon(Shape):
         self.closed = True
 
     def add(self):
-        self._do_path_()
-        first = True
-        for p in self.points:
-            if first:
-                if not self.extend:
-                    self.ctx.move_to(*p)
-                first = False
-            else:
-                if len(p) == 6:
-                    self.ctx.curve_to(*p)
-                else:
-                    self.ctx.line_to(*p)
-        if self.closed or self.final_close:
-            self.ctx.close_path()
-        return self
+        pass
 
     def of_points(self, points):
         """
@@ -1250,8 +1021,7 @@ class Polygon(Shape):
         Returns:
             self
         """
-        self.points = points
-        return self
+        pass
 
     def open(self, open_polygon=True):
         """
@@ -1267,18 +1037,14 @@ class Polygon(Shape):
         Returns:
             self
         """
-        self.closed = not open_polygon
-        return self
+        pass
 
 
 def polygon(ctx, points, closed=True):
     """
     Deprecated, use `Polygon` class instead
     """
-    shape = Polygon(ctx).of_points(points)
-    if not closed:
-        shape.open()
-    shape.add()
+    pass
 
 
 class Circle(Shape):
@@ -1299,19 +1065,7 @@ class Circle(Shape):
         self.type = Circle.arc
 
     def add(self):
-        self._do_path_()
-        if self.type == Circle.sector:
-            self.ctx.move_to(*self.center)
-            self.ctx.arc(*self.center, self.radius, self.start_angle, self.end_angle)
-            self.ctx.close_path()
-        elif self.type == Circle.segment:
-            self.ctx.arc(*self.center, self.radius, self.start_angle, self.end_angle)
-            self.ctx.close_path()
-        else:
-            self.ctx.arc(*self.center, self.radius, self.start_angle, self.end_angle)
-            if self.final_close:
-                self.ctx.close_path()
-        return self
+        pass
 
     def of_center_radius(self, center, radius):
         """
@@ -1324,9 +1078,7 @@ class Circle(Shape):
         Returns:
             self
         """
-        self.center = center
-        self.radius = radius
-        return self
+        pass
 
     def as_arc(self, start_angle, end_angle):
         """
@@ -1354,10 +1106,7 @@ class Circle(Shape):
         Returns:
             self
         """
-        self.start_angle = start_angle
-        self.end_angle = end_angle
-        self.type = Circle.arc
-        return self
+        pass
 
     def as_sector(self, start_angle, end_angle):
         """
@@ -1374,10 +1123,7 @@ class Circle(Shape):
         Returns:
             self
         """
-        self.start_angle = start_angle
-        self.end_angle = end_angle
-        self.type = Circle.sector
-        return self
+        pass
 
     def as_segment(self, start_angle, end_angle):
         """
@@ -1393,16 +1139,13 @@ class Circle(Shape):
         Returns:
             self
         """
-        self.start_angle = start_angle
-        self.end_angle = end_angle
-        self.type = Circle.segment
-        return self
+        pass
 
 def circle(ctx, center, radius):
     """
     Deprecated, use `Circle` class instead
     """
-    Circle(ctx).of_center_radius(center, radius).add()
+    pass
 
 
 class RegularPolygon(Shape):
@@ -1427,20 +1170,7 @@ class RegularPolygon(Shape):
         self.points = None
 
     def add(self):
-        self._do_path_()
-        centre_angle = math.pi*2/self.numsides
-        angle = math.pi/2 - centre_angle/2
-        first = True
-        for p in self.points:
-            if first:
-                if not self.extend:
-                    self.ctx.move_to(*p)
-                first = False
-            else:
-                self.ctx.line_to(*p)
-        if self.closed or self.final_close:
-            self.ctx.close_path()
-        return self
+        pass
 
     def of_centre_sides_radius(self, centre, numsides, radius, angle=0):
         """
@@ -1462,18 +1192,7 @@ class RegularPolygon(Shape):
         Returns:
             self
         """
-        self.centre = centre
-        self.numsides = numsides
-        self.radius = radius
-        centre_angle = math.pi*2/self.numsides
-        angle = math.pi/2 - centre_angle/2 + angle
-        p = []
-        for i in range(self.numsides):
-            p.append((self.centre[0]+self.radius*math.cos(angle),
-                      self.centre[1] + self.radius * math.sin(angle)))
-            angle += centre_angle
-        self.points = tuple(p)
-        return self
+        pass
 
     def open(self, open_polygon=True):
         """
@@ -1489,8 +1208,7 @@ class RegularPolygon(Shape):
         Returns:
             self
         """
-        self.closed = not open_polygon
-        return self
+        pass
 
     @property
     def side_len(self):
@@ -1498,7 +1216,7 @@ class RegularPolygon(Shape):
         The side_len property gives the length of each side of the polygon. This is a readonly property
         calculated from the radius and numsides.
         """
-        return 2*self.radius*math.sin(math.pi/self.numsides)
+        pass
 
     @property
     def outer_radius(self):
@@ -1508,7 +1226,7 @@ class RegularPolygon(Shape):
         that completely encloses the polygon. This is a readonly property equal to the radius but it is
         included as a property for convenience.
         """
-        return self.radius
+        pass
 
     @property
     def interior_angle(self):
@@ -1516,7 +1234,7 @@ class RegularPolygon(Shape):
         The interior_angle property gives the interior of the polygon. This is a readonly property
         calculated from numsides.
         """
-        return (self.numsides-2)*math.pi/self.numsides
+        pass
 
     @property
     def exterior_angle(self):
@@ -1524,7 +1242,7 @@ class RegularPolygon(Shape):
         The exterior_angle property gives the exterior of the polygon. This is a readonly property
         calculated from numsides.
         """
-        return 2*math.pi/self.numsides
+        pass
 
     @property
     def inner_radius(self):
@@ -1533,7 +1251,7 @@ class RegularPolygon(Shape):
         that would just touch the sides of the polygon. In other words, it is the largest circle that
         fits inside the polygon. This is a readonly property calculated from the radius and numsides.
         """
-        return self.radius*math.cos(math.pi/self.numsides)
+        pass
 
     @property
     def vertices(self):
@@ -1542,7 +1260,7 @@ class RegularPolygon(Shape):
         vertex is stored as a tuple (x, y), so vertices is a tuple of tuples. This is a readonly property
         calculated from the centre, radius, and numsides.
         """
-        return self.points
+        pass
 
 
 class Ellipse(Shape):
@@ -1565,24 +1283,7 @@ class Ellipse(Shape):
         self.type = Circle.arc
 
     def add(self):
-        self._do_path_()
-        scale_factor = self.radius_y/self.radius_x
-        self.ctx.save()
-        self.ctx.translate(*self.center)
-        self.ctx.scale(1, scale_factor)
-        if self.type == Circle.sector:
-            self.ctx.move_to(0, 0)
-            self.ctx.arc(0, 0, self.radius_x, self.start_angle, self.end_angle)
-            self.ctx.close_path()
-        elif self.type == Circle.segment:
-            self.ctx.arc(0, 0, self.radius_x, self.start_angle, self.end_angle)
-            self.ctx.close_path()
-        else:
-            self.ctx.arc(0, 0, self.radius_x, self.start_angle, self.end_angle)
-            if self.final_close:
-                self.ctx.close_path()
-        self.ctx.restore()
-        return self
+        pass
 
     def of_center_radius(self, center, radius_x, radius_y):
         """
@@ -1596,10 +1297,7 @@ class Ellipse(Shape):
         Returns:
             self
         """
-        self.center = center
-        self.radius_x = radius_x
-        self.radius_y = radius_y
-        return self
+        pass
 
     def as_arc(self, start_angle, end_angle):
         """
@@ -1627,10 +1325,7 @@ class Ellipse(Shape):
         Returns:
             self
         """
-        self.start_angle = start_angle
-        self.end_angle = end_angle
-        self.type = Circle.arc
-        return self
+        pass
 
     def as_sector(self, start_angle, end_angle):
         """
@@ -1647,10 +1342,7 @@ class Ellipse(Shape):
         Returns:
             self
         """
-        self.start_angle = start_angle
-        self.end_angle = end_angle
-        self.type = Circle.sector
-        return self
+        pass
 
     def as_segment(self, start_angle, end_angle):
         """
@@ -1666,16 +1358,13 @@ class Ellipse(Shape):
         Returns:
             self
         """
-        self.start_angle = start_angle
-        self.end_angle = end_angle
-        self.type = Circle.segment
-        return self
+        pass
 
 def ellipse(ctx, center, radius_x, radius_y):
     """
     Deprecated, use `Ellipse` class instead
     """
-    Ellipse(ctx).of_center_radius(center, radius_x, radius_y).add()
+    pass
 
 
 class Marker(Shape):
@@ -1721,12 +1410,7 @@ class Marker(Shape):
         Returns:
             self
         """
-        start = V(start)
-        end = V(end)
-        self.centre = start.lerp(end, position)
-        self.parallel = (end - start).unit
-        self.perpendicular = (-self.parallel[1], self.parallel[0])
-        return self
+        pass
 
     def of_circle(self, circle_centre, circle_radius, angle, clockwise=True):
         """
@@ -1743,12 +1427,7 @@ class Marker(Shape):
         Returns:
             self
         """
-        circle_centre = V(circle_centre)
-        radius_vector = V.polar(circle_radius, angle)
-        self.centre = circle_centre + radius_vector
-        self.perpendicular = radius_vector.unit
-        self.parallel = V(-self.perpendicular[1], self.perpendicular[0]) if clockwise else V(self.perpendicular[1], -self.perpendicular[0])
-        return self
+        pass
 
     def as_dot(self, size):
         """
@@ -1766,10 +1445,7 @@ class Marker(Shape):
         Returns:
             self
         """
-        self.type = "dot"
-        self.size = size
-        self.draw_function = self._draw_dot
-        return self
+        pass
 
     def as_tick(self, size, count=1, gap=2):
         """
@@ -1789,12 +1465,7 @@ class Marker(Shape):
         Returns:
             self
         """
-        self.type = "tick"
-        self.size = size
-        self.count = count
-        self.gap = gap
-        self.draw_function = self._draw_tick
-        return self
+        pass
 
     def as_parallel(self, size, count=1, gap=2):
         """
@@ -1814,88 +1485,28 @@ class Marker(Shape):
         Returns:
             self
         """
-        self.type = "parallel"
-        self.size = size
-        self.count = count
-        self.gap = gap
-        self.draw_function = self._draw_parallel
-        return self
+        pass
 
     def _draw_dot(self):
         """
         Drawing function for dot shape. Used internally to the class.
         """
-        self.ctx.arc(self.centre[0], self.centre[1], self.size, 0, 2 * math.pi)
-        if self.final_close:
-            self.ctx.close_path()
+        pass
 
     def _draw_tick(self):
         """
         Drawing function for tick shape. Used internally in this method.
         """
-        def _do_line(a, b):
-            self.ctx.move_to(*a)
-            self.ctx.line_to(*b)
-
-        self.ctx.new_path()
-        if self.count == 1:
-            pos = (self.centre[0], self.centre[1])
-            _do_line((pos[0] + self.perpendicular[0] * self.size / 2, pos[1] + self.perpendicular[1] * self.size / 2),
-                          (pos[0] - self.perpendicular[0] * self.size / 2, pos[1] - self.perpendicular[1] * self.size / 2))
-        elif self.count == 2:
-            pos = (self.centre[0] - self.parallel[0] * self.gap / 2, self.centre[1] - self.parallel[1] * self.gap / 2)
-            _do_line((pos[0] + self.perpendicular[0] * self.size / 2, pos[1] + self.perpendicular[1] * self.size / 2),
-                          (pos[0] - self.perpendicular[0] * self.size / 2, pos[1] - self.perpendicular[1] * self.size / 2))
-            pos = (self.centre[0] + self.parallel[0] * self.gap / 2, self.centre[1] + self.parallel[1] * self.gap / 2)
-            _do_line((pos[0] + self.perpendicular[0] * self.size / 2, pos[1] + self.perpendicular[1] * self.size / 2),
-                          (pos[0] - self.perpendicular[0] * self.size / 2, pos[1] - self.perpendicular[1] * self.size / 2))
-        elif self.count == 3:
-            pos = (self.centre[0] - self.parallel[0] * self.gap, self.centre[1] - self.parallel[1] * self.gap)
-            _do_line((pos[0] + self.perpendicular[0] * self.size / 2, pos[1] + self.perpendicular[1] * self.size / 2),
-                          (pos[0] - self.perpendicular[0] * self.size / 2, pos[1] - self.perpendicular[1] * self.size / 2))
-            pos = (self.centre[0], self.centre[1])
-            _do_line((pos[0] + self.perpendicular[0] * self.size / 2, pos[1] + self.perpendicular[1] * self.size / 2),
-                          (pos[0] - self.perpendicular[0] * self.size / 2, pos[1] - self.perpendicular[1] * self.size / 2))
-            pos = (self.centre[0] + self.parallel[0] * self.gap, self.centre[1] + self.parallel[1] * self.gap)
-            _do_line((pos[0] + self.perpendicular[0] * self.size / 2, pos[1] + self.perpendicular[1] * self.size / 2),
-                          (pos[0] - self.perpendicular[0] * self.size / 2, pos[1] - self.perpendicular[1] * self.size / 2))
+        pass
 
     def _draw_parallel(self):
         """
         Drawing function for tick shape. Used internally in this method.
         """
-        def _do_line(a, b, c):
-            self.ctx.move_to(*b)
-            self.ctx.line_to(*a)
-            self.ctx.line_to(*c)
-
-        self.ctx.new_path()
-        if self.count == 1:
-            pos = (self.centre[0], self.centre[1])
-            _do_line(pos, (pos[0] + (-self.parallel[0] + self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] + self.perpendicular[1]) * self.size / 2),
-                     (pos[0] + (-self.parallel[0] - self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] - self.perpendicular[1]) * self.size / 2))
-        if self.count == 2:
-            pos = (self.centre[0] - self.parallel[0] * self.gap / 2, self.centre[1] - self.parallel[1] * self.gap / 2)
-            _do_line(pos, (pos[0] + (-self.parallel[0] + self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] + self.perpendicular[1]) * self.size / 2),
-                     (pos[0] + (-self.parallel[0] - self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] - self.perpendicular[1]) * self.size / 2))
-            pos = (self.centre[0] + self.parallel[0] * self.gap / 2, self.centre[1] + self.parallel[1] * self.gap / 2)
-            _do_line(pos, (pos[0] + (-self.parallel[0] + self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] + self.perpendicular[1]) * self.size / 2),
-                     (pos[0] + (-self.parallel[0] - self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] - self.perpendicular[1]) * self.size / 2))
-        if self.count == 3:
-            pos = (self.centre[0] - self.parallel[0] * self.gap, self.centre[1] - self.parallel[1] * self.gap)
-            _do_line(pos, (pos[0] + (-self.parallel[0] + self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] + self.perpendicular[1]) * self.size / 2),
-                     (pos[0] + (-self.parallel[0] - self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] - self.perpendicular[1]) * self.size / 2))
-            pos = (self.centre[0], self.centre[1])
-            _do_line(pos, (pos[0] + (-self.parallel[0] + self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] + self.perpendicular[1]) * self.size / 2),
-                     (pos[0] + (-self.parallel[0] - self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] - self.perpendicular[1]) * self.size / 2))
-            pos = (self.centre[0] + self.parallel[0] * self.gap, self.centre[1] + self.parallel[1] * self.gap)
-            _do_line(pos, (pos[0] + (-self.parallel[0] + self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] + self.perpendicular[1]) * self.size / 2),
-                     (pos[0] + (-self.parallel[0] - self.perpendicular[0]) * self.size / 2, pos[1] + (-self.parallel[1] - self.perpendicular[1]) * self.size / 2))
+        pass
 
     def add(self):
-        self._do_path_()
-        self.draw_function()
-        return self
+        pass
 
 
 class AngleMarker(Shape):
@@ -1920,29 +1531,7 @@ class AngleMarker(Shape):
         self.right_angle = False
 
     def add(self):
-        self._do_path_()
-        ang1 = math.atan2(self.a[1] - self.b[1], self.a[0] - self.b[0])
-        ang2 = math.atan2(self.c[1] - self.b[1], self.c[0] - self.b[0])
-        if self.right_angle:
-            self.radius /= 1.4
-            v = (math.cos(ang1), math.sin(ang1))
-            pv = (math.cos(ang2), math.sin(ang2))
-            polygon(self.ctx, [(self.b[0] + v[0] * self.radius, self.b[1] + v[1] * self.radius),
-                               (self.b[0] + (v[0] + pv[0]) * self.radius, self.b[1] + (v[1] + pv[1]) * self.radius),
-                               (self.b[0] + pv[0] * self.radius, self.b[1] + pv[1] * self.radius)], False)
-        elif self.count == 2:
-            self.ctx.arc(self.b[0], self.b[1], self.radius - self.gap / 2, ang1, ang2)
-            self.ctx.new_sub_path()
-            self.ctx.arc(self.b[0], self.b[1], self.radius + self.gap / 2, ang1, ang2)
-        elif self.count == 3:
-            self.ctx.arc(self.b[0], self.b[1], self.radius - self.gap, ang1, ang2)
-            self.ctx.new_sub_path()
-            self.ctx.arc(self.b[0], self.b[1], self.radius, ang1, ang2)
-            self.ctx.new_sub_path()
-            self.ctx.arc(self.b[0], self.b[1], self.radius + self.gap, ang1, ang2)
-        else:
-            self.ctx.arc(self.b[0], self.b[1], self.radius, ang1, ang2)
-        return self
+        pass
 
     def of_points(self, a, b, c):
         """
@@ -1959,10 +1548,7 @@ class AngleMarker(Shape):
         Returns:
             self
         """
-        self.a = a
-        self.b = b
-        self.c = c
-        return self
+        pass
 
     def with_radius(self, radius):
         """
@@ -1974,8 +1560,7 @@ class AngleMarker(Shape):
         Returns:
             self
         """
-        self.radius = radius
-        return self
+        pass
 
     def with_count(self, count):
         """
@@ -1987,8 +1572,7 @@ class AngleMarker(Shape):
         Returns:
             self
         """
-        self.count = count
-        return self
+        pass
 
     def with_gap(self, gap):
         """
@@ -2006,8 +1590,7 @@ class AngleMarker(Shape):
         Returns:
             self
         """
-        self.gap = gap
-        return self
+        pass
 
     def as_right_angle(self, right_angle=True):
         """
@@ -2026,8 +1609,7 @@ class AngleMarker(Shape):
         Returns:
             self
         """
-        self.right_angle = right_angle
-        return self
+        pass
 
 
 class TickMarker(Shape):
@@ -2051,39 +1633,7 @@ class TickMarker(Shape):
         self.gap = 1
 
     def add(self):
-        self._do_path_()
-        pmid = ((self.a[0] + self.b[0]) / 2, (self.a[1] + self.b[1]) / 2)
-        # self.length of line
-        l = math.sqrt((self.a[0] - self.b[0]) * (self.a[0] - self.b[0]) + (self.a[1] - self.b[1]) * (self.a[1] - self.b[1]))
-        # Unit vector along line
-        # Draw a tick on a line - deprecated, use TickMarker class instead
-        vector = ((self.b[0] - self.a[0]) / l, (self.b[1] - self.a[1]) / l)
-        # Unit vector perpendicular to line
-        pvector = (-vector[1], vector[0])
-
-        self.ctx.new_path()
-        if self.count == 1:
-            pos = (pmid[0], pmid[1])
-            self._do_line((pos[0] + pvector[0] * self.length / 2, pos[1] + pvector[1] * self.length / 2),
-                          (pos[0] - pvector[0] * self.length / 2, pos[1] - pvector[1] * self.length / 2))
-        elif self.count == 2:
-            pos = (pmid[0] - vector[0] * self.gap / 2, pmid[1] - vector[1] * self.gap / 2)
-            self._do_line((pos[0] + pvector[0] * self.length / 2, pos[1] + pvector[1] * self.length / 2),
-                          (pos[0] - pvector[0] * self.length / 2, pos[1] - pvector[1] * self.length / 2))
-            pos = (pmid[0] + vector[0] * self.gap / 2, pmid[1] + vector[1] * self.gap / 2)
-            self._do_line((pos[0] + pvector[0] * self.length / 2, pos[1] + pvector[1] * self.length / 2),
-                          (pos[0] - pvector[0] * self.length / 2, pos[1] - pvector[1] * self.length / 2))
-        elif self.count == 3:
-            pos = (pmid[0] - vector[0] * self.gap, pmid[1] - vector[1] * self.gap)
-            self._do_line((pos[0] + pvector[0] * self.length / 2, pos[1] + pvector[1] * self.length / 2),
-                          (pos[0] - pvector[0] * self.length / 2, pos[1] - pvector[1] * self.length / 2))
-            pos = (pmid[0], pmid[1])
-            self._do_line((pos[0] + pvector[0] * self.length / 2, pos[1] + pvector[1] * self.length / 2),
-                          (pos[0] - pvector[0] * self.length / 2, pos[1] - pvector[1] * self.length / 2))
-            pos = (pmid[0] + vector[0] * self.gap, pmid[1] + vector[1] * self.gap)
-            self._do_line((pos[0] + pvector[0] * self.length / 2, pos[1] + pvector[1] * self.length / 2),
-                          (pos[0] - pvector[0] * self.length / 2, pos[1] - pvector[1] * self.length / 2))
-        return self
+        pass
 
     def of_start_end(self, a, b):
         """
@@ -2098,9 +1648,7 @@ class TickMarker(Shape):
         Returns:
             self
         """
-        self.a = a
-        self.b = b
-        return self
+        pass
 
     def with_length(self, length):
         """
@@ -2112,8 +1660,7 @@ class TickMarker(Shape):
         Returns:
             self
         """
-        self.length = length
-        return self
+        pass
 
     def with_count(self, count):
         """
@@ -2125,8 +1672,7 @@ class TickMarker(Shape):
         Returns:
             self
         """
-        self.count = count
-        return self
+        pass
 
     def with_gap(self, gap):
         """
@@ -2141,12 +1687,10 @@ class TickMarker(Shape):
         Returns:
             self
         """
-        self.gap = gap
-        return self
+        pass
 
     def _do_line(self, a, b):
-        self.ctx.move_to(*a)
-        self.ctx.line_to(*b)
+        pass
 
 
 class ParallelMarker(Shape):
@@ -2170,39 +1714,7 @@ class ParallelMarker(Shape):
         self.gap = 1
 
     def add(self):
-        self._do_path_()
-        # Midpoint of line
-        pmid = ((self.a[0] + self.b[0]) / 2, (self.a[1] + self.b[1]) / 2)
-        # self.length of line
-        l = math.sqrt((self.a[0] - self.b[0]) * (self.a[0] - self.b[0]) + (self.a[1] - self.b[1]) * (self.a[1] - self.b[1]))
-        # Unit vector along line
-        vector = ((self.b[0] - self.a[0]) / l, (self.b[1] - self.a[1]) / l)
-        # Unit vector perpendicular to line
-        pvector = (-vector[1], vector[0])
-
-        self.ctx.new_path()
-        if self.count == 1:
-            pos = (pmid[0], pmid[1])
-            self._do_draw(pos[0], pos[1], (-vector[0] + pvector[0]) * self.length / 2, (-vector[1] + pvector[1]) * self.length / 2,
-                          (-vector[0] - pvector[0]) * self.length / 2, (-vector[1] - pvector[1]) * self.length / 2)
-        elif self.count == 2:
-            pos = (pmid[0] - vector[0] * self.gap / 2, pmid[1] - vector[1] * self.gap / 2)
-            self._do_draw(pos[0], pos[1], (-vector[0] + pvector[0]) * self.length / 2, (-vector[1] + pvector[1]) * self.length / 2,
-                          (-vector[0] - pvector[0]) * self.length / 2, (-vector[1] - pvector[1]) * self.length / 2)
-            pos = (pmid[0] + vector[0] * self.gap / 2, pmid[1] + vector[1] * self.gap / 2)
-            self._do_draw(pos[0], pos[1], (-vector[0] + pvector[0]) * self.length / 2, (-vector[1] + pvector[1]) * self.length / 2,
-                          (-vector[0] - pvector[0]) * self.length / 2, (-vector[1] - pvector[1]) * self.length / 2)
-        elif self.count == 3:
-            pos = (pmid[0] - vector[0] * self.gap, pmid[1] - vector[1] * self.gap)
-            self._do_draw(pos[0], pos[1], (-vector[0] + pvector[0]) * self.length / 2, (-vector[1] + pvector[1]) * self.length / 2,
-                          (-vector[0] - pvector[0]) * self.length / 2, (-vector[1] - pvector[1]) * self.length / 2)
-            pos = (pmid[0], pmid[1])
-            self._do_draw(pos[0], pos[1], (-vector[0] + pvector[0]) * self.length / 2, (-vector[1] + pvector[1]) * self.length / 2,
-                          (-vector[0] - pvector[0]) * self.length / 2, (-vector[1] - pvector[1]) * self.length / 2)
-            pos = (pmid[0] + vector[0] * self.gap, pmid[1] + vector[1] * self.gap)
-            self._do_draw(pos[0], pos[1], (-vector[0] + pvector[0]) * self.length / 2, (-vector[1] + pvector[1]) * self.length / 2,
-                          (-vector[0] - pvector[0]) * self.length / 2, (-vector[1] - pvector[1]) * self.length / 2)
-        return self
+        pass
 
     def of_start_end(self, a, b):
         """
@@ -2217,9 +1729,7 @@ class ParallelMarker(Shape):
         Returns:
             self
         """
-        self.a = a
-        self.b = b
-        return self
+        pass
 
     def with_length(self, length):
         """
@@ -2231,8 +1741,7 @@ class ParallelMarker(Shape):
         Returns:
             self
         """
-        self.length = length
-        return self
+        pass
 
     def with_count(self, count):
         """
@@ -2244,8 +1753,7 @@ class ParallelMarker(Shape):
         Returns:
             self
         """
-        self.count = count
-        return self
+        pass
 
     def with_gap(self, gap):
         """
@@ -2260,14 +1768,10 @@ class ParallelMarker(Shape):
         Returns:
             self
         """
-        self.gap = gap
-        return self
+        pass
 
     def _do_draw(self, x, y, ox1, oy1, ox2, oy2):
-        self.ctx.move_to(x, y)
-        self.ctx.line_to(x + ox1, y + oy1)
-        self.ctx.move_to(x, y)
-        self.ctx.line_to(x + ox2, y + oy2)
+        pass
 
 
 
@@ -2275,37 +1779,23 @@ def angle_marker(ctx, a, b, c, count=1, radius=8, gap=2, right_angle=False):
     """
     Deprecated - use the `Marker` class instead.
     """
-    AngleMarker(ctx).of_points(a, b, c).with_count(count).with_radius(radius).with_gap(gap).as_right_angle(right_angle).add()
+    pass
 
 def tick(ctx, a, b, count=1, length=4, gap=1):
     """
     Deprecated - use the `Marker` class instead.
     """
-    TickMarker(ctx).of_start_end(a, b).with_count(count).with_length(length).with_gap(gap).add()
+    pass
 
 def paratick(ctx, a, b, count=1, length=4, gap=1):
     """
     Deprecated - use the `Marker` class instead.
     """
-    ParallelMarker(ctx).of_start_end(a, b).with_count(count).with_length(length).with_gap(gap).add()
+    pass
 
 def arrowhead(ctx, a, b, length=4):
 
-    def draw(x, y, ox1, oy1, ox2, oy2):
-        ctx.move_to(x + ox1, y + oy1)
-        ctx.line_to(x, y)
-        ctx.line_to(x + ox2, y + oy2)
-
-    # Length of line
-    l = math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]))
-    # Unit vector along line
-    vector = ((b[0] - a[0]) / l, (b[1] - a[1]) / l)
-    # Unit vector perpendicular to line
-    pvector = (-vector[1], vector[0])
-
-    ctx.new_path()
-    draw(b[0], b[1], (-vector[0] + pvector[0]) * length / 2, (-vector[1] + pvector[1]) * length / 2,
-         (-vector[0] - pvector[0]) * length / 2, (-vector[1] - pvector[1]) * length / 2)
+    pass
 
 class Image():
     """
@@ -2351,7 +1841,7 @@ class Image():
         Returns:
             Pycairo ImageSurface object containing the image.
         """
-        return cairo.ImageSurface.create_from_png(filename)
+        pass
 
     def of_file_position(self, image, position):
         """
@@ -2376,9 +1866,7 @@ class Image():
         Returns:
             self
         """
-        self.image = image
-        self.position = position
-        return self
+        pass
 
     def scale(self, scale_factor):
         """
@@ -2395,8 +1883,7 @@ class Image():
         Returns:
             self
         """
-        self.scale_factor = scale_factor
-        return self
+        pass
 
     def paint(self):
         """
@@ -2405,16 +1892,7 @@ class Image():
         Returns:
             self
         """
-        image = cairo.ImageSurface.create_from_png(self.image) if isinstance(self.image, str) else self.image
-        self.ctx.save()
-        self.ctx.translate(*self.position)
-        self.ctx.scale(self.scale_factor, self.scale_factor)
-        pattern = cairo.SurfacePattern(image)
-        self.ctx.set_source(pattern)
-        self.ctx.rectangle(0, 0, image.get_width(), image.get_height())
-        self.ctx.fill()
-        self.ctx.restore()
-        return self
+        pass
 
 class Turtle():
     """
@@ -2462,9 +1940,7 @@ class Turtle():
         Returns:
             self
         """
-        state = self.heading, self.x, self.y, self.color, self.line_width, self.dash, self.cap
-        self.stack.append(state)
-        return self
+        pass
 
     def pop(self):
         """
@@ -2473,9 +1949,7 @@ class Turtle():
         Returns:
             self
         """
-        state = self.stack.pop()
-        self.heading, self.x, self.y, self.color, self.line_width, self.dash, self.cap = state
-        return self
+        pass
 
     def forward(self, distance):
         """
@@ -2487,12 +1961,7 @@ class Turtle():
         Returns:
             self
         """
-        p1 = self.x, self.y
-        self.x += distance*math.cos(self.heading)
-        self.y += distance*math.sin(self.heading)
-        Line(self.ctx).of_start_end(p1, (self.x, self.y)) \
-            .stroke(next(self.color), line_width=self.line_width, dash=self.dash, cap=self.cap)
-        return self
+        pass
 
     def move(self, distance):
         """
@@ -2504,9 +1973,7 @@ class Turtle():
         Returns:
             self
         """
-        self.x += distance*math.cos(self.heading)
-        self.y += distance*math.sin(self.heading)
-        return self
+        pass
 
     def move_to(self, x, y):
         """
@@ -2519,9 +1986,7 @@ class Turtle():
         Returns:
             self
         """
-        self.x = x
-        self.y = y
-        return self
+        pass
 
     def left(self, angle):
         """
@@ -2533,8 +1998,7 @@ class Turtle():
         Returns:
             self
         """
-        self.heading -= angle
-        return self
+        pass
 
     def right(self, angle):
         """
@@ -2546,8 +2010,7 @@ class Turtle():
         Returns:
             self
         """
-        self.heading += angle
-        return self
+        pass
 
     def set_heading(self, angle):
         """
@@ -2559,8 +2022,7 @@ class Turtle():
         Returns:
             self
         """
-        self.heading = angle
-        return self
+        pass
 
     def set_style(self, color=Color(0), line_width=1, dash=None, cap=SQUARE):
         """
@@ -2578,19 +2040,7 @@ class Turtle():
         Returns:
             self
         """
-        if isinstance(color, Color):
-            # Single color, create a 1 element tuple and cycle over it
-            self.color = itertools.cycle((color,))
-        else:
-            # Sequence of colors, cycle over colours
-            self.color = itertools.cycle(color)
-        self.line_width = line_width
-        if not dash:
-            self.dash = []
-        else:
-            self.dash = dash
-        self.cap = cap
-        return self
+        pass
 
 class Transform():
     """
@@ -2656,10 +2106,7 @@ class Transform():
         Returns:
             self
         """
-        self.ctx.translate(centre[0], centre[1])
-        self.ctx.scale(sx, sy)
-        self.ctx.translate(-centre[0], -centre[1])
-        return self
+        pass
 
     def rotate(self, angle, centre=(0, 0)):
         """
@@ -2674,10 +2121,7 @@ class Transform():
         Returns:
             self
         """
-        self.ctx.translate(centre[0], centre[1])
-        self.ctx.rotate(angle)
-        self.ctx.translate(-centre[0], -centre[1])
-        return self
+        pass
 
     def translate(self, tx, ty):
         """
@@ -2692,8 +2136,7 @@ class Transform():
         Returns:
             self
         """
-        self.ctx.translate(tx, ty)
-        return self
+        pass
 
     def matrix(self, m):
         """
@@ -2705,8 +2148,4 @@ class Transform():
         Returns:
             self
         """
-        # Convert the generativepy.math.matrix to a cairo.Matrix
-        new_matrix = cairo.Matrix(m[0], m[1], m[3], m[4], m[2], m[5])
-        old_matrix = self.ctx.get_matrix()
-        self.ctx.set_matrix(new_matrix*old_matrix)
-        return self
+        pass

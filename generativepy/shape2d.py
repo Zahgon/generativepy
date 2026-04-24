@@ -31,11 +31,7 @@ class Points:
         Returns:
             A new `Points` item containing the vertices.
         """
-        centre_angle = math.pi * 2 / sides
-        angle = math.pi / 2 - centre_angle / 2 if flat_base else 0
-        angles = [angle + centre_angle * i for i in range(sides)]
-
-        return Points(((radius * math.cos(a) + centre[0], radius * math.sin(a) + centre[1]) for a in angles))
+        pass
 
     def __init__(self, points):
         """
@@ -54,7 +50,7 @@ class Points:
         Returns:
             New transformed `Points` object.
         """
-        return m*self
+        pass
 
     def scale(self, scale_x, scale_y=0):
         """
@@ -67,7 +63,7 @@ class Points:
         Returns:
             New transformed `Points` object.
         """
-        return Matrix.scale(scale_x, scale_y)*self
+        pass
 
     def translate(self, x, y):
         """
@@ -80,8 +76,7 @@ class Points:
         Returns:
             New transformed `Points` object.
         """
-
-        return Matrix.translate(x, y)*self
+        pass
 
     def rotate(self, angle):
         """
@@ -93,8 +88,7 @@ class Points:
         Returns:
             New transformed `Points` object.
         """
-
-        return Matrix.rotate(angle)*self
+        pass
 
     def __iter__(self):
         return iter(self.points)

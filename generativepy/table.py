@@ -45,11 +45,7 @@ class TableLayout():
         Returns:
             self
         """
-        self.rows = rows
-        self.cols = cols
-        self.row_pos = [0] + list(np.cumsum(self.rows))
-        self.col_pos = [0] + list(np.cumsum(self.cols))
-        return self
+        pass
 
     def get(self, row, col):
         """
@@ -62,7 +58,7 @@ class TableLayout():
         Returns:
             (x, y) position of the centre of the cell.
         """
-        return self.position[0]+(self.col_pos[col]+self.col_pos[col+1])/2, self.position[1]+(self.row_pos[row]+self.row_pos[row+1])/2
+        pass
 
 @dataclass
 class TableAppearance:
@@ -106,8 +102,7 @@ class Table:
         Returns:
             self
         """
-        self.table_layout.of_rows_cols(rows, cols)
-        return self
+        pass
 
     def background(self, pattern):
         '''
@@ -119,8 +114,7 @@ class Table:
         Returns:
             self
         '''
-        self.appearance.background = FillParameters(pattern)
-        return self
+        pass
 
     def linestyle(self, pattern=Color(0), line_width=None, dash=None, cap=None, join=None, miter_limit=None):
         '''
@@ -137,31 +131,13 @@ class Table:
         Returns:
             self
         '''
-        self.appearance.lines = StrokeParameters(pattern, line_width, dash, cap, join, miter_limit)
-        return self
+        pass
 
     def draw(self):
         '''
         Draw the table on the supplied context. This only draws the table itself. The contents must be drawn separately.
         '''
-
-        width = sum(self.table_layout.cols)
-        height = sum(self.table_layout.rows)
-
-        self.ctx.new_path()
-        self.appearance.background.apply(self.ctx)
-        self.ctx.rectangle(self.table_layout.position[0], self.table_layout.position[1], width, height)
-        self.ctx.fill_preserve()
-        self.appearance.lines.apply(self.ctx)
-        self.ctx.stroke()
-        for i in range(len(self.table_layout.row_pos) - 1):
-            self.ctx.move_to(self.table_layout.position[0], self.table_layout.position[1]+self.table_layout.row_pos[i])
-            self.ctx.line_to(self.table_layout.position[0]+width , self.table_layout.position[1]+self.table_layout.row_pos[i])
-            self.ctx.stroke()
-        for i in range(len(self.table_layout.col_pos) - 1):
-            self.ctx.move_to(self.table_layout.position[0]+self.table_layout.col_pos[i], self.table_layout.position[1])
-            self.ctx.line_to(self.table_layout.position[0]+self.table_layout.col_pos[i], self.table_layout.position[1]+height)
-            self.ctx.stroke()
+        pass
 
     def get(self, row, col):
         """
@@ -174,4 +150,4 @@ class Table:
         Returns:
             (x, y) position of the centre of the cell.
         """
-        return self.table_layout.get(row, col)
+        pass

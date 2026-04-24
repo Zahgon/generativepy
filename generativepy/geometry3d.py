@@ -12,7 +12,7 @@ class Shader():
         self.code = ''
 
     def get_code(self):
-        return self.code
+        pass
 
 
 class FlatColorVertexShader(Shader):
@@ -79,22 +79,13 @@ class FlatColorProgram:
                                    fragment_shader=FlatColorFragmentShader().get_code())
 
     def set_uniform(self, z_near=0.1, z_far=1000.0, ratio=1, fovy=20, eye=(1, 0, 0), center=(0, 0, 0), up=(0, 1, 1)):
-        self.program['z_near'].value = z_near
-        self.program['z_far'].value = z_far
-        self.program['ratio'].value = ratio
-        self.program['fovy'].value = fovy
-
-        self.program['eye'].value = eye
-        self.program['center'].value = center
-        self.program['up'].value = up
-        return self
+        pass
 
     def set_value(self, name, value):
-        self.program[name].value = value
-        return self
+        pass
 
     def get_program(self):
-        return self.program
+        pass
 
 
 class Triangle():
@@ -109,11 +100,7 @@ class Triangle():
         self.Color = Color(0)
 
     def get_flat_color(self, color):
-        self.Color = color
-        color_row = np.array([[color.r, color.g, color.b]], dtype='f4')
-        colors = np.repeat(color_row, 3, axis=0)
-        vertex_data = np.concatenate([self.vertices, colors], axis=1)
-        return vertex_data
+        pass
 
 class Triangles():
 
@@ -122,9 +109,5 @@ class Triangles():
         self.Color = Color(0)
 
     def get_flat_color(self, color):
-        self.Color = color
-        color_row = np.array([[color.r, color.g, color.b]], dtype='f4')
-        colors = np.repeat(color_row, self.vertices.shape[0], axis=0)
-        vertex_data = np.concatenate([self.vertices, colors], axis=1)
-        return vertex_data
+        pass
 

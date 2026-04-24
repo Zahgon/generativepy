@@ -43,8 +43,7 @@ class Plot3dZofXY():
         self.contour_plot = True
 
     def of(self, function):
-        self.function = function
-        return self
+        pass
 
     def of_start(self, start):
         '''
@@ -56,8 +55,7 @@ class Plot3dZofXY():
         Returns:
             self
         '''
-        self.start = start
-        return self
+        pass
 
     def of_extent(self, extent):
         '''
@@ -69,8 +67,7 @@ class Plot3dZofXY():
         Returns:
             self
         '''
-        self.extent = extent
-        return self
+        pass
 
     def with_divisions(self, divisions):
         '''
@@ -82,8 +79,7 @@ class Plot3dZofXY():
         Returns:
             self
         '''
-        self.divisions = divisions
-        return self
+        pass
 
     def with_colormap(self, cmap):
         '''
@@ -95,8 +91,7 @@ class Plot3dZofXY():
         Returns:
             self
         '''
-        self.cmap = cmap
-        return self
+        pass
 
     def with_view_rot(self, elev, azim):
         '''
@@ -109,9 +104,7 @@ class Plot3dZofXY():
         Returns:
             self
         '''
-        self.elev = elev
-        self.azim = azim
-        return self
+        pass
 
     def with_contour_plot(self, visible):
         '''
@@ -123,63 +116,16 @@ class Plot3dZofXY():
         Returns:
             self
         '''
-        self.contour_plot = visible
-        return self
+        pass
 
     def get_ticks(self, start, extent, division):
-        v = ((start + division)//division)*division
-        ticks = [v]
-        while v < (start + extent):
-            v += division
-            if v < (start + extent):
-                ticks.append(v)
-        return ticks
+        pass
 
     def render(self):
-        fig, ax = self.plt.subplots(subplot_kw={"projection": "3d"}, figsize=(self.width/MPL_DPI, self.height/MPL_DPI))
-
-        # Make data.
-        Xval = np.arange(self.start[0], self.extent[0] + self.start[0], self.extent[0]/self.precision)
-        Yval = np.arange(self.start[1], self.extent[1] + self.start[1], self.extent[1]/self.precision)
-        X, Y = np.meshgrid(Xval, Yval)
-        Z = np.ones_like(X)
-        for i, x in enumerate(Xval):
-            for j, y in enumerate(Yval):
-                Z[i, j] = self.function(x, y)
-
-        # Plot the surface.
-        surf = ax.plot_surface(X, Y, Z, cmap=self.cmap, antialiased=True)
-
-        # Customize the axes
-        ax.set_xticks(self.get_ticks(self.start[0], self.extent[0], self.divisions[0]))
-        ax.set_yticks(self.get_ticks(self.start[1], self.extent[1], self.divisions[1]))
-        ax.set_zlim(self.start[2], self.extent[2] + self.start[2])
-        # ax.zaxis.set_major_locator(LinearLocator(10))
-        # # A StrMethodFormatter is used automatically
-        # ax.zaxis.set_major_formatter('{x:.02f}')
-        ax.set_zticks(self.get_ticks(self.start[2], self.extent[2], self.divisions[2]))
-
-        ## Contour map
-        if self.contour_plot:
-            ax.contourf(X, Y, Z, zdir="z", cmap=self.cmap, offset=self.start[2])
-
-        # Add a color bar which maps values to colors.
-        fig.colorbar(surf, shrink=0.5, aspect=5, pad=0.07)
-
-        # SEt view rotation
-        self.plt.gca().azim = self.azim
-        self.plt.gca().elev = self.elev
+        pass
 
 def resize_image(filepath, newsize):
-    img1 = PIL.Image.open(filepath)
-    oldsize = img1.size
-    if oldsize[0]==newsize[0] and oldsize[1]==newsize[1]:
-        return
-    img2 = PIL.Image.new("RGB", newsize, (255, 255, 255))
-    pos = (newsize[0] - oldsize[0])//2, (newsize[1] - oldsize[1])//2
-    print(oldsize, newsize, pos)
-    img2.paste(img1, pos)
-    img2.save(filepath)
+    pass
 
 def make_mpl_image(outfile, draw, width, height, channels=3):
     """
@@ -196,11 +142,7 @@ def make_mpl_image(outfile, draw, width, height, channels=3):
         pixel_height: int - The height of the image that will be created, in pixels.
         channels: int - The number of colour channels, currently only supports 3. 3 for RGB.
     """
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    draw(pyplot, int(width*0.95), int(height*0.95), 0, 1)
-    pyplot.savefig(outfile + '.png', bbox_inches='tight', dpi=100)
-    resize_image(outfile + '.png', (width, height))
+    pass
 
 def example_mpl_draw_function(plt, pixel_width, pixel_height, frame_no, frame_count):
     """

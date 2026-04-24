@@ -21,8 +21,4 @@ def save_animated_gif(filepath, frames, delay, loop=0):
         delay: number - Delay between frames in seconds (eg 0.2 for frame rate of 5 frames per second).
         loop: function - Easing function. Thus accepts a value that varies between 0 and 1.0.
     '''
-    if not filepath.lower().endswith('.gif'):
-        filepath += '.gif'
-    images = list(frames)
-    imageio.mimsave(filepath, images, duration=delay)
-    subprocess.run(['gifsicle', '-b', '--colors', '256', '--optimize=3', filepath])
+    pass

@@ -21,15 +21,7 @@ def make_nparray_frame(paint, pixel_width, pixel_height, channels=3, out=None):
     Returns:
         A numpy array frame buffer
     """
-    if out is not None:
-        if out.shape != (pixel_height, pixel_width, channels):
-            raise ValueError('out array shape not compatible with image dimensions')
-        array = out
-    else:
-        array = np.full((pixel_height, pixel_width, channels), 255, dtype=np.uint)
-    paint(array, pixel_width, pixel_height, 0, 1)
-    array = np.clip(array, 0, 255).astype(np.uint8)
-    return array
+    pass
 
 def make_nparray_data(paint, pixel_width, pixel_height, channels=3, dtype=np.uint):
     """
@@ -51,9 +43,7 @@ def make_nparray_data(paint, pixel_width, pixel_height, channels=3, dtype=np.uin
     Returns:
         A numpy array
     """
-    array = np.full((pixel_height, pixel_width, channels), 0, dtype=dtype)
-    paint(array, pixel_width, pixel_height, 0, 1)
-    return array
+    pass
 
 def make_nparray_frames(paint, pixel_width, pixel_height, count, channels=3):
     """
@@ -72,11 +62,7 @@ def make_nparray_frames(paint, pixel_width, pixel_height, count, channels=3):
     Yields:
         Lazy iterator of frames.
     """
-    for i in range(count):
-        array = np.full((pixel_height, pixel_width, channels), 255, dtype=np.uint)
-        paint(array, pixel_width, pixel_height, i, count)
-        array = np.clip(array, 0, 255).astype(np.uint8)
-        yield array
+    pass
 
 
 def make_nparray(outfile, paint, pixel_width, pixel_height, channels=3):
@@ -90,8 +76,7 @@ def make_nparray(outfile, paint, pixel_width, pixel_height, channels=3):
         pixel_height: int - height in pixels.
         channels: int - 1 for greyscale, 3 for rgb, 4 for rgba.
     """
-    frame = make_nparray_frame(paint, pixel_width, pixel_height, channels)
-    save_frame(outfile, frame)
+    pass
 
 def make_nparrays(outfile, paint, pixel_width, pixel_height, count, channels=3):
     """
@@ -105,8 +90,7 @@ def make_nparrays(outfile, paint, pixel_width, pixel_height, count, channels=3):
         count: int - number of frames to create.
         channels: int - 1 for greyscale, 3 for rgb, 4 for rgba.
     """
-    frames = make_nparray_frames(paint, pixel_width, pixel_height, count, channels)
-    save_frames(outfile, frames)
+    pass
 
 def overlay_nparrays(array1, array2):
     """
@@ -121,28 +105,7 @@ def overlay_nparrays(array1, array2):
     Returns:
         A numpy array frame buffer
     """
-
-    if (array1.shape[0] != array2.shape[0]
-            or array1.shape[1] != array2.shape[1]
-            or array1.shape[2] != 4
-            or array2.shape[2] != 4):
-        raise ValueError("array1 and array2 must be same shape and must contain 4 channel (RGBA) data.")
-
-    # Create a mask. The mask has value 255 if the corresponding array2 pixel is pure white.
-    m0 = array2[:, :, 0]
-    m1 = array2[:, :, 1]
-    m2 = array2[:, :, 2]
-    mask = m0 & m1 & m2 # Bitwise AND of RGB values is 255 only if all 3 values are 255.
-
-    # Extend the mask to be width by height by 4 to match image data
-    mask = np.repeat(mask[:, :, np.newaxis], 4, axis=2)
-
-    # Array full of 255 for comparison
-    white = np.full_like(mask, 255)
-
-    # Create a merged image, using the array1 pixel if the mask is white, else array2
-    image = np.where(mask==white, array1, array2)
-    return image
+    pass
 
 def save_nparray(outfile, array):
     """
@@ -154,8 +117,7 @@ def save_nparray(outfile, array):
         outfile: str - numpy file path including extension.
         array: numpy array - data to be saved.
     """
-    with open(outfile, 'wb') as f:
-        np.save(f, array)
+    pass
 
 def save_nparray_image(outfile, array):
     """
@@ -165,8 +127,7 @@ def save_nparray_image(outfile, array):
         outfile: str - image file path including extension.
         array: numpy array - data to be saved.
     """
-    array = np.clip(array, 0, 255).astype(np.uint8)
-    save_frame(outfile, array)
+    pass
 
 def load_nparray(infile):
     """
@@ -178,8 +139,7 @@ def load_nparray(infile):
     Returns:
         A numpy array. No checking is done on the array.
     """
-    with open(infile, 'rb') as f:
-        return np.load(f)
+    pass
 
 def make_npcolormap(length, colors, bands=None, channels=3):
     """
@@ -195,19 +155,7 @@ def make_npcolormap(length, colors, bands=None, channels=3):
     Returns:
         An array of shape (length, channels) containing the RGB(A) values for each entry, as integers from 0-255
     """
-
-    colors = make_colormap(length, colors, bands)
-
-    npcolormap = np.zeros((length, channels), dtype=np.uint8)
-    for i in range(length):
-        rgba = colors[i].as_rgba_bytes()
-        npcolormap[i, 0] = rgba[0]
-        npcolormap[i, 1] = rgba[1]
-        npcolormap[i, 2] = rgba[2]
-        if channels==4:
-            npcolormap[i, 3] = rgba[3]
-
-    return npcolormap
+    pass
 
 def apply_npcolormap(out, counts, npcolormap):
     """
@@ -218,11 +166,4 @@ def apply_npcolormap(out, counts, npcolormap):
         counts: numpy array - the counts array, height x width, count range 0 to max_count.
         npcolormap: numpy array - a numpy color map, must have at least maxcount+1 elements.
     """
-
-    if out.shape[0] != counts.shape[0] or out.shape[1] != counts.shape[1]:
-        raise ValueError('out and counts are incompatible shapes')
-
-    if np.max(counts) > npcolormap.shape[0]:
-        raise ValueError('npcolormap too small for maximum value in counts array')
-
-    out[...] = npcolormap[counts]
+    pass

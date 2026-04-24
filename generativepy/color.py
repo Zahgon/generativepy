@@ -267,11 +267,7 @@ class Color():
         Returns:
             A `Color` object.
         """
-        h = Color.clamp(h)
-        s = Color.clamp(s)
-        l = Color.clamp(l)
-        r, g, b = colorsys.hls_to_rgb(h, l, s)
-        return Color(r, g, b)
+        pass
 
     @staticmethod
     def of_hsla(h, s, l, a):
@@ -289,223 +285,196 @@ class Color():
         Returns:
             A `Color` object.
         """
-        h = Color.clamp(h)
-        s = Color.clamp(s)
-        l = Color.clamp(l)
-        a = Color.clamp(a)
-        r, g, b = colorsys.hls_to_rgb(h, l, s)
-        return Color(r, g, b, a)
+        pass
 
     @property
     def rgb(self):
         """
         Read-only property returns RGB values as a tuple of floats. Each value is in range 0.0 to 1.0.
         """
-        return tuple(self.color[:3])
+        pass
 
     @property
     def rgba(self):
         """
         Read-only property returns RGBA values as a tuple of floats. Each value is in range 0.0 to 1.0.
         """
-        return tuple(self.color)
+        pass
 
     @property
     def r(self):
         """
         Read-only property returns the red value of the colour as a float in range 0.0 to 1.0.
         """
-        return self.color[0]
+        pass
 
     def with_r(self, newval):
         """
         Read-only property returns a new `Color` object with its red value set to `newval`
         """
-        newval = Color.clamp(newval)
-        return Color(newval, self.color[1], self.color[2], self.color[3])
+        pass
 
     def with_r_factor(self, factor):
         """
         Read-only property returns a new `Color` object with its red value multiplied by `factor`
         """
-        return Color(self.color[0]*factor, self.color[1], self.color[2], self.color[3])
+        pass
 
     @property
     def g(self):
         """
         Read-only property returns green value of the colour as a float in range 0.0 to 1.0.
         """
-        return self.color[1]
+        pass
 
     def with_g(self, newval):
         """
         Read-only property returns a new `Color` object with its green value set to `newval`
         """
-        newval = Color.clamp(newval)
-        return Color(self.color[0], newval, self.color[2], self.color[3])
+        pass
 
     def with_g_factor(self, factor):
         """
         Read-only property returns a new `Color` object with its green value multiplied by `factor`
         """
-        return Color(self.color[0], self.color[1]*factor, self.color[2], self.color[3])
+        pass
 
     @property
     def b(self):
         """
         Read-only property returns blue value of the colour as a float in range 0.0 to 1.0.
         """
-        return self.color[2]
+        pass
 
     def with_b(self, newval):
         """
         Read-only property returns a new `Color` object with its blue value set to `newval`
         """
-        newval = Color.clamp(newval)
-        return Color(self.color[0], self.color[1], newval, self.color[3])
+        pass
 
     def with_b_factor(self, factor):
         """
         Read-only property returns a new `Color` object with its blue value multiplied by `factor`
         """
-        return Color(self.color[0], self.color[1], self.color[2]*factor, self.color[3])
+        pass
 
     @property
     def a(self):
         """
         Read-only property returns the alpha value of the colour as a float in range 0.0 to 1.0.
         """
-        return self.color[3]
+        pass
 
     def with_a(self, newval):
         """
         Read-only property returns a new `Color` object with its alpha value set to `newval`
         """
-        newval = Color.clamp(newval)
-        return Color(self.color[0], self.color[1], self.color[2], newval)
+        pass
 
     def with_a_factor(self, factor):
         """
         Read-only property returns a new `Color` object with its alpha value multiplied by `factor`
         """
-        return Color(self.color[0], self.color[1], self.color[2], self.color[3]*factor)
+        pass
 
     @property
     def h(self):
         """
         Read-only property returns the h value of the colour as a float in range 0.0 to 1.0.
         """
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        return h
+        pass
 
     def with_h(self, newval):
         """
         Read-only property returns a new `Color` object with its h value set to `newval`
         """
-        newval = Color.clamp(newval)
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        r, g, b = colorsys.hls_to_rgb(newval, l, s)
-        return Color(r, g, b, self.color[3])
+        pass
 
     def with_h_factor(self, factor):
         """
         Read-only property returns a new `Color` object with its h value multiplied by `factor`
         """
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        r, g, b = colorsys.hls_to_rgb(Color.clamp(h*factor), l, s)
-        return Color(r, g, b, self.color[3])
+        pass
 
     @property
     def s(self):
         """
         Read-only property returns the s value of the colour as a float in range 0.0 to 1.0.
         """
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        return s
+        pass
 
     def with_s(self, newval):
         """
         Read-only property returns a new `Color` object with its s value set to `newval`
         """
-        newval = Color.clamp(newval)
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        r, g, b = colorsys.hls_to_rgb(h, l, newval)
-        return Color(r, g, b, self.color[3])
+        pass
 
     def with_s_factor(self, factor):
         """
         Read-only property returns a new `Color` object with its s value multiplied by `factor`
         """
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        r, g, b = colorsys.hls_to_rgb(h, l, Color.clamp(s*factor))
-        return Color(r, g, b, self.color[3])
+        pass
 
     @property
     def l(self):
         """
         Read-only property returns the l value of the colour as a float in range 0.0 to 1.0.
         """
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        return l
+        pass
 
     def with_l(self, newval):
         """
         Read-only property returns a new `Color` object with its l value set to `newval`
         """
-        newval = Color.clamp(newval)
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        r, g, b = colorsys.hls_to_rgb(h, newval, s)
-        return Color(r, g, b, self.color[3])
+        pass
 
     def with_l_factor(self, factor):
         """
         Read-only property returns a new `Color` object with its l value multiplied by `factor`
         """
-        h, l, s = colorsys.rgb_to_hls(self.color[0], self.color[1], self.color[2])
-        r, g, b = colorsys.hls_to_rgb(h, Color.clamp(l*factor), s)
-        return Color(r, g, b, self.color[3])
+        pass
 
     @property
     def dark3(self):
         """
         Read-only property returns a new `Color` object that is a much darker version of the current colout.
         """
-        return self.with_l_factor(0.3)
+        pass
 
     @property
     def dark2(self):
         """
         Read-only property returns a new `Color` object that is a darker version of the current colout.
         """
-        return self.with_l_factor(0.5)
+        pass
 
     @property
     def dark1(self):
         """
         Read-only property returns a new `Color` object that is a slightly darker version of the current colout.
         """
-        return self.with_l_factor(0.75)
+        pass
 
     @property
     def light3(self):
         """
         Read-only property returns a new `Color` object that is a much lighter version of the current colout.
         """
-        return self.with_l_factor(2.5)
+        pass
 
     @property
     def light2(self):
         """
         Read-only property returns a new `Color` object that is a lighter version of the current colout.
         """
-        return self.with_l_factor(1.9)
+        pass
 
     @property
     def light1(self):
         """
         Read-only property returns a new `Color` object that is a slightly lighter version of the current colout.
         """
-        return self.with_l_factor(1.4)
+        pass
 
     def lerp(self, other, factor):
         """
@@ -539,9 +508,7 @@ class Color():
         Returns:
             String of form rgb(255, 128, 0)
         """
-        return 'rgb({}, {}, {})'.format(int(self.color[0] * 255),
-                                        int(self.color[1] * 255),
-                                        int(self.color[2] * 255))
+        pass
 
     def as_rgb_bytes(self):
         """
@@ -550,9 +517,7 @@ class Color():
         Returns:
             Tuple of form (255, 128, 0)
         """
-        return (int(self.color[0] * 255),
-                int(self.color[1] * 255),
-                int(self.color[2] * 255))
+        pass
 
     def as_rgba_bytes(self):
         """
@@ -561,10 +526,7 @@ class Color():
         Returns:
             Tuple of form (255, 128, 0, 64)
         """
-        return (int(self.color[0] * 255),
-                int(self.color[1] * 255),
-                int(self.color[2] * 255),
-                int(self.color[3] * 255))
+        pass
 
     @staticmethod
     def clamp(v):
@@ -659,55 +621,55 @@ class ArtisticColorScheme:
 
     @property
     def RED(self):
-        return self._RED
+        pass
 
     @property
     def BLUE(self):
-        return self._BLUE
+        pass
 
     @property
     def GREEN(self):
-        return self._GREEN
+        pass
 
     @property
     def YELLOW(self):
-        return self._YELLOW
+        pass
 
     @property
     def MAGENTA(self):
-        return self._MAGENTA
+        pass
 
     @property
     def ORANGE(self):
-        return self._ORANGE
+        pass
 
     @property
     def CYAN(self):
-        return self._CYAN
+        pass
 
     @property
     def STEEL(self):
-        return self._STEEL
+        pass
 
     @property
     def CREAM(self):
-        return self._CREAM
+        pass
 
     @property
     def LIME(self):
-        return self._LIME
+        pass
 
     @property
     def BLACK(self):
-        return self._BLACK
+        pass
 
     @property
     def GREY(self):
-        return self._GREY
+        pass
 
     @property
     def WHITE(self):
-        return self._WHITE
+        pass
 
 class DarkColorScheme:
     """
@@ -729,47 +691,47 @@ class DarkColorScheme:
 
     @property
     def BACKGROUND(self):
-        return self._BACKGROUND
+        pass
 
     @property
     def RED(self):
-        return self._RED
+        pass
 
     @property
     def GREEN(self):
-        return self._GREEN
+        pass
 
     @property
     def BLUE(self):
-        return self._BLUE
+        pass
 
     @property
     def WHITE(self):
-        return self._WHITE
+        pass
 
     @property
     def GREY(self):
-        return self._GREY
+        pass
 
     @property
     def BLACK(self):
-        return self._BLACK
+        pass
 
     @property
     def YELLOW(self):
-        return self._YELLOW
+        pass
 
     @property
     def CYAN(self):
-        return self._CYAN
+        pass
 
     @property
     def MAGENTA(self):
-        return self._MAGENTA
+        pass
 
     @property
     def ORANGE(self):
-        return self._ORANGE
+        pass
 
 class BookColorScheme:
     """
@@ -804,72 +766,72 @@ class BookColorScheme:
 
     @property
     def BACKGROUND(self):
-        return self._BACKGROUND
+        pass
 
     @property
     def WHITE(self):
-        return self._WHITE
+        pass
 
     @property
     def GREY(self):
-        return self._GREY
+        pass
 
     @property
     def BLACK(self):
-        return self._BLACK
+        pass
 
     @property
     def RED(self):
-        return self._RED
+        pass
 
     @property
     def GREEN(self):
-        return self._GREEN
+        pass
 
     @property
     def BLUE(self):
-        return self._BLUE
+        pass
 
     @property
     def CYAN(self):
-        return self._CYAN
+        pass
 
     @property
     def MAGENTA(self):
-        return self._MAGENTA
+        pass
 
     @property
     def YELLOW(self):
-        return self._YELLOW
+        pass
 
     @property
     def ORANGE(self):
-        return self._ORANGE
+        pass
     
     @property
     def REDFILL(self):
-        return self._REDFILL
+        pass
 
     @property
     def GREENFILL(self):
-        return self._GREENFILL
+        pass
 
     @property
     def BLUEFILL(self):
-        return self._BLUEFILL
+        pass
 
     @property
     def CYANFILL(self):
-        return self._CYANFILL
+        pass
 
     @property
     def MAGENTAFILL(self):
-        return self._MAGENTAFILL
+        pass
 
     @property
     def YELLOWFILL(self):
-        return self._YELLOWFILL
+        pass
 
     @property
     def ORANGEFILL(self):
-        return self._ORANGEFILL
+        pass

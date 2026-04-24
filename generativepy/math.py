@@ -23,7 +23,7 @@ def isclose(a, b, rel_tol=1e-09, abs_tol=1e-12):
     Returns:
         True if the numbers are close, false otherwise.
     """
-    return abs(a - b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol)
+    pass
 
 
 class Matrix():
@@ -44,7 +44,7 @@ class Matrix():
         Returns:
             The unit matrix.
         """
-        return Matrix(1, 0, 0, 0, 1, 0)
+        pass
 
     @staticmethod
     def scale(scale_x, scale_y=None):
@@ -58,9 +58,7 @@ class Matrix():
         Returns:
             New matrix
         """
-        if scale_y is None:
-            scale_y = scale_x
-        return Matrix(scale_x, 0, 0, 0, scale_y, 0)
+        pass
 
     @staticmethod
     def translate(x, y):
@@ -74,7 +72,7 @@ class Matrix():
         Returns:
             New matrix
         """
-        return Matrix(1, 0, x, 0, 1, y)
+        pass
 
     @staticmethod
     def rotate(angle):
@@ -87,9 +85,7 @@ class Matrix():
         Returns:
             New matrix
         """
-        c = math.cos(angle)
-        s = math.sin(angle)
-        return Matrix(c, -s, 0, s, c, 0)
+        pass
 
     @staticmethod
     def multiply(p, q):
@@ -103,13 +99,7 @@ class Matrix():
         Returns:
             New matrix
         """
-        a = p[0] * q[0] + p[1] * q[3]
-        b = p[0] * q[1] + p[1] * q[4]
-        c = p[0] * q[2] + p[1] * q[5] + p[2]
-        d = p[3] * q[0] + p[4] * q[3]
-        e = p[3] * q[1] + p[4] * q[4]
-        f = p[3] * q[2] + p[4] * q[5] + p[5]
-        return Matrix(a, b, c, d, e, f)
+        pass
 
     def __init__(self, xx, xy, xt, yx, yy, yt):
         self.matrix = (xx, xy, xt, yx, yy, yt)
@@ -189,9 +179,7 @@ class Vector():
         Returns:
             New vector
         """
-        x = length * math.cos(angle)
-        y = length * math.sin(angle)
-        return Vector(x, y)
+        pass
 
     @staticmethod
     def matrix_premultiply(m, v):
@@ -205,9 +193,7 @@ class Vector():
         Returns:
             New vector
         """
-        a = m[0] * v[0] + m[1] * v[1] + m[2]
-        b = m[3] * v[0] + m[4] * v[1] + m[5]
-        return Vector(a, b)
+        pass
 
     def __init__(self, *args):
         """
@@ -236,7 +222,7 @@ class Vector():
         Returns:
             New transformed vector
         """
-        return m * self
+        pass
 
     def scale(self, scale_x, scale_y=None):
         """
@@ -249,7 +235,7 @@ class Vector():
         Returns:
             New scaled vector
         """
-        return Matrix.scale(scale_x, scale_y) * self
+        pass
 
     def translate(self, x, y):
         """
@@ -262,7 +248,7 @@ class Vector():
         Returns:
             New translated vector
         """
-        return Matrix.translate(x, y) * self
+        pass
 
     def rotate(self, angle):
         """
@@ -275,7 +261,7 @@ class Vector():
         Returns:
             New rotated vector
         """
-        return Matrix.rotate(angle) * self
+        pass
 
     def lerp(self, other, factor):
         """
@@ -358,36 +344,35 @@ class Vector():
         """
         Read-only property returns x component of vector.
         """
-        return self.coords[0]
+        pass
 
     @property
     def y(self):
         """
         Read-only property returns y component of vector.
         """
-        return self.coords[1]
+        pass
 
     @property
     def length(self):
         """
         Read-only property returns length of vector.
         """
-        return math.sqrt(self.x ** 2 + self.y ** 2)
+        pass
 
     @property
     def angle(self):
         """
         Read-only property returns angle of vector.
         """
-        angle = math.atan2(self.y, self.x)
-        return angle
+        pass
 
     @property
     def unit(self):
         """
         Read-only property returns a unit vector with the same angle as this vector
         """
-        return self / self.length
+        pass
 
     # String representation
     def __repr__(self):
@@ -504,21 +489,21 @@ class Vector3:
         """
         Read-only property returns x component of vector.
         """
-        return self.coords[0]
+        pass
 
     @property
     def y(self):
         """
         Read-only property returns y component of vector.
         """
-        return self.coords[1]
+        pass
 
     @property
     def z(self):
         """
         Read-only property returns z component of vector.
         """
-        return self.coords[2]
+        pass
 
     # String representation
     def __repr__(self):

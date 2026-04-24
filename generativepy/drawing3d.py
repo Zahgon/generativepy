@@ -20,11 +20,7 @@ def make_3dimage(outfile, draw, width, height, background=Color(0), channels=3):
     :param channels: 3 for rgb, 4 for rgba
     :return:
     '''
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    frame = make_3dimage_frame(draw, width, height, background, channels)
-    image = Image.fromarray(frame)
-    image.save(outfile + '.png')
+    pass
 
 def make_3dimage_frame(draw, width, height, background=Color(0), channels=3):
     '''
@@ -36,20 +32,7 @@ def make_3dimage_frame(draw, width, height, background=Color(0), channels=3):
     :param channels: 3 for rgb, 4 for rgba
     :return:
     '''
-    ctx = moderngl.create_standalone_context()
-    fbo = ctx.simple_framebuffer((width, height))
-    fbo.use()
-    fbo.clear(*background)
-
-    draw(ctx, width, height, 0, 1)
-
-    data = fbo.read()
-    frame = np.frombuffer(data, dtype=np.uint8)
-    frame = frame.reshape((height, width, 3))
-    frame = frame[::-1]
-    ctx.release()
-
-    return frame
+    pass
 
 def make_3dimage_frames(draw, width, height, count, background=Color(0), channels=3):
     '''
@@ -62,21 +45,7 @@ def make_3dimage_frames(draw, width, height, count, background=Color(0), channel
     :param channels: 3 for rgb, 4 for rgba
     :return:
     '''
-    for i in range(count):
-        ctx = moderngl.create_standalone_context()
-        fbo = ctx.simple_framebuffer((width, height))
-        fbo.use()
-        fbo.clear(*background)
-
-        draw(ctx, width, height, i, count)
-
-        data = fbo.read()
-        frame = np.frombuffer(data, dtype=np.uint8)
-        frame = frame.reshape((height, width, 3))
-        frame = frame[::-1]
-        ctx.release()
-
-        yield frame
+    pass
 
 def make_3dimages(outfile, draw, width, height, background=Color(0), channels=3):
     '''
@@ -90,11 +59,6 @@ def make_3dimages(outfile, draw, width, height, background=Color(0), channels=3)
     :param channels: 3 for rgb, 4 for rgba
     :return:
     '''
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    frames = make_3dimage_frames(draw, width, height, background, channels)
-    for i, frame in enumerate(frames):
-        image = Image.fromarray(frame)
-        image.save(outfile + str(i).zfill(8) + '.png')
+    pass
 
 

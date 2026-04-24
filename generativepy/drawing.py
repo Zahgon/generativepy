@@ -79,25 +79,7 @@ def setup(ctx, pixel_width, pixel_height, width=None, height=None, startx=0, sta
         flip: bool  - If true, flips the page in the y direction, so the origin is at the bottom left, useful for
                     mathematical drawing.
     """
-
-    if not height and not width:
-        width = pixel_width
-        height = pixel_height
-    elif not height:
-        height = width * pixel_height / pixel_width
-    elif not width:
-        width = height * pixel_width / pixel_height
-
-    if flip:
-        ctx.scale(1, -1)
-        ctx.translate(0, -pixel_height)
-
-    ctx.scale(pixel_width / width, pixel_height / height)
-    ctx.translate(-startx, -starty)
-
-    if background:
-        ctx.set_source_rgba(*background)
-        ctx.paint()
+    pass
 
 
 
@@ -116,13 +98,7 @@ def make_image(outfile, draw, width, height, channels=3):
         pixel_height: int - The height of the image that will be created, in pixels.
         channels: int - The number of colour channels. 1 for greyscale, 3 for RGB, 4 for RGBA.
     """
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    fmt = cairo.FORMAT_ARGB32 if channels==4 else cairo.FORMAT_RGB24
-    surface = cairo.ImageSurface(fmt, width, height)
-    ctx = cairo.Context(surface)
-    draw(ctx, width, height, 0, 1)
-    surface.write_to_png(outfile + '.png')
+    pass
 
 
 def make_images(outfile, draw, width, height, count, channels=3):
@@ -148,14 +124,7 @@ def make_images(outfile, draw, width, height, count, channels=3):
         count: int - the number of images to create
         channels: int - The number of colour channels. 1 for greyscale, 3 for RGB, 4 for RGBA.
     """
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    for i in range(count):
-        fmt = cairo.FORMAT_ARGB32 if channels==4 else cairo.FORMAT_RGB24
-        surface = cairo.ImageSurface(fmt, width, height)
-        ctx = cairo.Context(surface)
-        draw(ctx, width, height, i, count)
-        surface.write_to_png(outfile + str(i).zfill(8) + '.png')
+    pass
 
 
 def make_image_frames(draw, width, height, count, channels=3):
@@ -179,16 +148,7 @@ def make_image_frames(draw, width, height, count, channels=3):
     Yields:
         A frame.
     """
-    fmt = cairo.FORMAT_ARGB32 if channels==4 else cairo.FORMAT_RGB24
-    for i in range(count):
-        surface = cairo.ImageSurface(fmt, width, height)
-        ctx = cairo.Context(surface)
-        draw(ctx, width, height, i, count)
-        buf = surface.get_data()
-        a = np.frombuffer(buf, np.uint8)
-        a.shape = (height, width, 4)
-        a = generativepy.utils.correct_pycairo_byte_order(a, channels)
-        yield a
+    pass
 
 def make_image_frame(draw, width, height, channels=3):
     """
@@ -208,18 +168,7 @@ def make_image_frame(draw, width, height, channels=3):
     Yields:
         A frame.
     """
-    fmt = cairo.FORMAT_ARGB32 if channels==4 else cairo.FORMAT_RGB24
-    surface = cairo.ImageSurface(fmt, width, height)
-    ctx = cairo.Context(surface)
-    draw(ctx, width, height, 0, 1)
-    buf = surface.get_data()
-    a = np.frombuffer(buf, np.uint8)
-    a.shape = (height, width, 4)
-    if channels==3:
-        a[:, :, [0, 1, 2]] = a[:, :, [2, 1, 0]]
-    elif channels==4:
-        a[:, :, [0, 1, 2, 3]] = a[:, :, [2, 1, 0, 3]]
-    return a
+    pass
 
 
 def make_svg(outfile, draw, width, height):
@@ -239,12 +188,7 @@ def make_svg(outfile, draw, width, height):
         pixel_width: int - The width of the image that will be created, in pixels.
         pixel_height: int - The height of the image that will be created, in pixels.
     """
-    if outfile.lower().endswith('.svg'):
-        outfile = outfile[:-4]
-    surface = cairo.SVGSurface(outfile + '.svg', width, height)
-    ctx = cairo.Context(surface)
-    draw(ctx, width, height, 0, 1)
-    ctx.show_page()
+    pass
 
 def example_pycairo_draw_function(ctx, pixel_width, pixel_height, frame_no, frame_count):
     """

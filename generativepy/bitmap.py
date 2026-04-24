@@ -72,9 +72,7 @@ class Scaler:
         Returns:
             float (x, y), a tuple of the equivalent coordinates in user space.
         """
-        user_x = device_x * self.width / self.pixel_width + self.startx
-        user_y = device_y * self.height / self.pixel_height + self.starty
-        return user_x, user_y
+        pass
 
     def user_to_device(self, user_x, user_y):
         """
@@ -87,9 +85,7 @@ class Scaler:
         Returns:
             float (x, y), a tuple of the equivalent coordinates in device space.
         """
-        device_x = int((user_x - self.startx) * self.pixel_width / self.width)
-        device_y = int((user_y - self.starty) * self.pixel_height / self.height)
-        return device_x, device_y
+        pass
 
 def get_mode(channels):
     """
@@ -105,13 +101,7 @@ def get_mode(channels):
         * 'RGB' in all other cases.
 
     """
-    if channels == 1:
-        mode = 'L'
-    elif channels == 4:
-        mode = 'RGBA'
-    else:
-        mode = 'RGB'
-    return mode
+    pass
 
 def get_background(channels):
     """
@@ -133,13 +123,7 @@ def get_background(channels):
         A color specifier for white in the colour space specified by `channels`.
     **Usage**
     """
-    if channels == 1:
-        color = 'white'
-    elif channels == 4:
-        color = (255, 255, 255, 0)
-    else:
-        color = 'white'
-    return color
+    pass
 
 def make_bitmap(outfile, paint, pixel_width, pixel_height, channels=3):
     """
@@ -158,11 +142,7 @@ def make_bitmap(outfile, paint, pixel_width, pixel_height, channels=3):
         pixel_height: int - The height of the image that will be created, in pixels.
         channels: int - The number of colour channels. 1 for greyscale, 3 for RGB, 4 for RGBA.
     """
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    image = Image.new(get_mode(channels), (pixel_width, pixel_height), get_background(channels))
-    paint(image, pixel_width, pixel_height, 0, 1)
-    image.save(outfile + '.png')
+    pass
 
 def make_bitmaps(outfile, paint, pixel_width, pixel_height, count, channels=3):
     """
@@ -187,12 +167,7 @@ def make_bitmaps(outfile, paint, pixel_width, pixel_height, count, channels=3):
         count: int - the number of images to create
         channels: int - The number of colour channels. 1 for greyscale, 3 for RGB, 4 for RGBA.
     """
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    for i in range(count):
-        image = Image.new(get_mode(channels), (pixel_width, pixel_height), get_background(channels))
-        paint(image, pixel_width, pixel_height, i, count)
-        image.save(outfile + str(i).zfill(8) + '.png')
+    pass
 
 def make_bitmap_frame(paint, pixel_width, pixel_height, channels=3):
     """
@@ -212,10 +187,7 @@ def make_bitmap_frame(paint, pixel_width, pixel_height, channels=3):
     Returns:
         A frame.
     """
-    image = Image.new(get_mode(channels), (pixel_width, pixel_height), get_background(channels))
-    paint(image, pixel_width, pixel_height, 0, 1)
-    frame = np.copy(np.asarray(image))
-    return frame
+    pass
 
 def make_bitmap_frames(paint, pixel_width, pixel_height, count, channels=3):
     """
@@ -240,11 +212,7 @@ def make_bitmap_frames(paint, pixel_width, pixel_height, count, channels=3):
     Returns:
         An iterator returning a sequence of frames.
     """
-    for i in range(count):
-        image = Image.new(get_mode(channels), (pixel_width, pixel_height), get_background(channels))
-        paint(image, pixel_width, pixel_height, i, count)
-        frame = np.copy(np.asarray(image))
-        yield frame
+    pass
 
 def example_paint_function(image, pixel_width, pixel_height, frame_no, frame_count):
     """

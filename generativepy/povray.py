@@ -29,7 +29,7 @@ def get_color(color):
     Returns:
         A Povray color as a 4-tuple
     """
-    return color[0], color[1], color[2], 1 - color[3]
+    pass
 
 class Camera3d:
     """
@@ -54,10 +54,7 @@ class Camera3d:
         Returns:
             self
         """
-        self.x = x
-        self.y = y
-        self.z = z
-        return self
+        pass
 
     def polar_position(self, distance, angle, elevation):
         """
@@ -71,10 +68,7 @@ class Camera3d:
         Returns:
             self
         """
-        self.x = distance * math.cos(angle)
-        self.y = distance * math.sin(angle)
-        self.z = distance * math.sin(elevation)
-        return self
+        pass
 
     def standard_plot(self):
         """
@@ -83,10 +77,7 @@ class Camera3d:
         Returns:
             self
         """
-        self.x = 5
-        self.y = 1
-        self.z = -5
-        return self
+        pass
 
     def get(self):
         """
@@ -95,12 +86,7 @@ class Camera3d:
         Returns:
             A Vapory Camera object
         """
-        return Camera(
-            "location",
-            [self.x, self.y, self.z],
-            "look_at",
-            self.lookat
-        )
+        pass
 
 
 class Lights3d:
@@ -119,11 +105,7 @@ class Lights3d:
         Returns:
             self
         """
-        self.lights = (
-            LightSource([0, 0, 0], "color", get_color(color), "translate", [5, 5, 5]),
-            LightSource([0, 0, 0], "color", get_color(color), "translate", [5, 5, -5])
-        )
-        return self
+        pass
 
     def standard_plot(self, color=Color(1)):
         """
@@ -134,11 +116,7 @@ class Lights3d:
         Returns:
             self
         """
-        self.lights = (
-            LightSource([0, 0, 0], "color", get_color(color), "translate", [5, 5, 5]),
-            LightSource([0, 0, 0], "color", get_color(color), "translate", [5, 5, -5])
-        )
-        return self
+        pass
 
     def get(self):
         """
@@ -147,7 +125,7 @@ class Lights3d:
         Returns:
             A tuple of Vapory Light objects
         """
-        return self.lights
+        pass
 
 class Scene3d:
     """
@@ -169,12 +147,10 @@ class Scene3d:
         Returns:
             self
         """
-        self.camera_item = camera
-        return self
+        pass
 
     def background(self, color):
-        self.background_color = Color(1)
-        return self
+        pass
 
     def add(self, items):
         """
@@ -186,8 +162,7 @@ class Scene3d:
         Returns:
             self
         """
-        self.content.extend(items)
-        return self
+        pass
 
     def get(self):
         """
@@ -196,7 +171,7 @@ class Scene3d:
         Returns:
             A Vapory Scene object
         """
-        return Scene(self.camera_item, [Background("color", get_color(self.background_color))] + self.content)
+        pass
 
 
 class Axes3d:
@@ -220,12 +195,12 @@ class Axes3d:
     @property
     def start(self):
         """Start of x, y, z range"""
-        return self._start
+        pass
 
     @property
     def extent(self):
         """Extent of x, y, z range"""
-        return self._extent
+        pass
 
     def of_start(self, start):
         """
@@ -237,8 +212,7 @@ class Axes3d:
         Returns:
             self
         """
-        self._start = tuple(start)
-        return self
+        pass
 
     def of_extent(self, extent):
         """
@@ -250,8 +224,7 @@ class Axes3d:
         Returns:
             self
         """
-        self._extent = tuple(extent)
-        return self
+        pass
 
     def with_divisions(self, divisions):
         """
@@ -263,8 +236,7 @@ class Axes3d:
         Returns:
             self
         """
-        self.divisions = tuple(divisions)
-        return self
+        pass
 
     def with_division_formatters(self, formatters):
         """
@@ -281,8 +253,7 @@ class Axes3d:
         Returns:
             self
         """
-        self.division_formatters = tuple(formatters)
-        return self
+        pass
 
     def transform_from_graph(self, point):
         """
@@ -294,10 +265,7 @@ class Axes3d:
         Returns:
             Transformed point as a 3-tuple
         """
-        x = ((point[0] - self._start[0]) * self.size[0] / (self.end[0] - self._start[0])) + self.position[0]
-        y = ((point[1] - self._start[1]) * self.size[1] / (self.end[1] - self._start[1])) + self.position[1]
-        z = ((point[2] - self._start[2]) * self.size[2] / (self.end[2] - self._start[2])) + self.position[2]
-        return x, y, z
+        pass
 
     def division_linestyle(self, pattern=Color(0), line_width=None):
         """
@@ -310,108 +278,19 @@ class Axes3d:
         Returns:
             self
         """
-        self.color = pattern
-        if line_width is not None:
-            self.axis_thickness = line_width
-        return self
+        pass
 
     def _make_xy_planes(self):
-        items = []
-
-        xstart = [p for p in self.div_positions[0]]
-        xend = xstart
-        ystart = [self._start[1] for p in self.div_positions[0]]
-        yend = [self.end[1] for p in self.div_positions[0]]
-        zstart = [self._start[2] for p in self.div_positions[0]]
-        zend = zstart
-        for i, _ in enumerate(self.div_positions[0]):
-            start = self.transform_from_graph((xstart[i], ystart[i], zstart[i]))
-            end = self.transform_from_graph((xend[i], yend[i], zend[i]))
-            items.append(Cylinder(start, end, self.axis_thickness, self.texture))
-
-        xstart = [self._start[0] for p in self.div_positions[1]]
-        xend = [self.end[0] for p in self.div_positions[1]]
-        ystart = [p for p in self.div_positions[1]]
-        yend = ystart
-        zstart = [self._start[2] for p in self.div_positions[1]]
-        zend = zstart
-        for i, _ in enumerate(self.div_positions[1]):
-            start = self.transform_from_graph((xstart[i], ystart[i], zstart[i]))
-            end = self.transform_from_graph((xend[i], yend[i], zend[i]))
-            items.append(Cylinder(start, end, self.axis_thickness, self.texture))
-
-        return items
+        pass
 
     def _make_xz_planes(self):
-        items = []
-
-        xstart = [p for p in self.div_positions[0]]
-        xend = xstart
-        ystart = [self._start[1] for p in self.div_positions[0]]
-        yend = ystart
-        zstart = [self._start[2] for p in self.div_positions[0]]
-        zend = [self.end[2] for p in self.div_positions[0]]
-        for i, _ in enumerate(self.div_positions[0]):
-            start = self.transform_from_graph((xstart[i], ystart[i], zstart[i]))
-            end = self.transform_from_graph((xend[i], yend[i], zend[i]))
-            items.append(Cylinder(start, end, self.axis_thickness, self.texture))
-
-        xstart = [self._start[0] for p in self.div_positions[2]]
-        xend = [self.end[0] for p in self.div_positions[2]]
-        ystart = [self._start[1] for p in self.div_positions[2]]
-        yend = ystart
-        zstart = [p for p in self.div_positions[2]]
-        zend = zstart
-        for i, _ in enumerate(self.div_positions[2]):
-            start = self.transform_from_graph((xstart[i], ystart[i], zstart[i]))
-            end = self.transform_from_graph((xend[i], yend[i], zend[i]))
-            items.append(Cylinder(start, end, self.axis_thickness, self.texture))
-
-        return items
+        pass
 
     def _make_yz_planes(self):
-        items = []
-
-        xstart = [self._start[0] for p in self.div_positions[2]]
-        xend = xstart
-        ystart = [self._start[1] for p in self.div_positions[2]]
-        yend = [self.end[1] for p in self.div_positions[2]]
-        zstart = [p for p in self.div_positions[2]]
-        zend = zstart
-        for i, _ in enumerate(self.div_positions[2]):
-            start = self.transform_from_graph((xstart[i], ystart[i], zstart[i]))
-            end = self.transform_from_graph((xend[i], yend[i], zend[i]))
-            items.append(Cylinder(start, end, self.axis_thickness, self.texture))
-
-        xstart = [self._start[0] for p in self.div_positions[1]]
-        xend = xstart
-        ystart = [p for p in self.div_positions[1]]
-        yend = ystart
-        zstart = [self._start[2] for p in self.div_positions[1]]
-        zend = [self.end[2] for p in self.div_positions[1]]
-        for i, _ in enumerate(self.div_positions[1]):
-            start = self.transform_from_graph((xstart[i], ystart[i], zstart[i]))
-            end = self.transform_from_graph((xend[i], yend[i], zend[i]))
-            items.append(Cylinder(start, end, self.axis_thickness, self.texture))
-
-        return items
+        pass
 
     def _make_axis_box(self):
-        sx, sy, sz = self.position
-        ex, ey, ez = [e + s for e, s in zip(self.size, self.position)]
-        items = [
-            Cylinder((sx, sy, sz), (ex, sy, sz), self.axis_thickness, self.texture),
-            Cylinder((sx, sy, sz), (sx, ey, sz), self.axis_thickness, self.texture),
-            Cylinder((sx, sy, sz), (sx, sy, ez), self.axis_thickness, self.texture),
-            Cylinder((ex, sy, sz), (ex, ey, sz), self.axis_thickness, self.texture),
-            Cylinder((ex, sy, sz), (ex, sy, ez), self.axis_thickness, self.texture),
-            Cylinder((sx, ey, sz), (ex, ey, sz), self.axis_thickness, self.texture),
-            Cylinder((sx, ey, sz), (sx, ey, ez), self.axis_thickness, self.texture),
-            Cylinder((sx, sy, ez), (ex, sy, ez), self.axis_thickness, self.texture),
-            Cylinder((sx, sy, ez), (sx, ey, ez), self.axis_thickness, self.texture),
-        ]
-
-        return items
+        pass
 
     def _format_div(self, value, div, formatter=None):
         """
@@ -428,73 +307,19 @@ class Axes3d:
         Returns:
             String representation of the value
         """
-        if formatter:
-            return formatter(value, div)
-
-        if isinstance(value, int):
-            return str(value)
-        return str(round(value*1000)/1000)
+        pass
 
     def _make_text_item(self, text, pos, offset, rotation=(90, 0, 0)):
-        text = Text(
-        "ttf",
-             '"/usr/share/fonts/truetype/msttcorefonts/ariali.ttf"',
-             f'"{text}"',  # Povray requires "" around text
-             0.1,
-             0,
-            self.texture,
-            "rotate",
-            rotation,
-            "translate",
-            offset,
-            "scale",
-            0.2,
-        )
-        return Union(text, "translate",
-            pos,)
+        pass
 
     def _make_labels(self):
-        items = []
-
-        for p in self.div_positions[0]:
-            s = self._format_div(p, self.divisions[0], self.division_formatters[0])
-            p = self.transform_from_graph((p, 0, 0))[0]
-            if -1.8 < p < 1.8:
-                items.append(self._make_text_item(s, (p, 2.3, -2), (-0.5, 0, -1), (90, 0, -90)))
-        for p in self.div_positions[1]:
-            s = self._format_div(p, self.divisions[1], self.division_formatters[1])
-            p = self.transform_from_graph((0, p, 0))[1]
-            if -1.8 < p < 1.8:
-                items.append(self._make_text_item(s, (2, p, -2), (0, 0, -1)))
-        for p in self.div_positions[2]:
-            s = self._format_div(p, self.divisions[2], self.division_formatters[1])
-            p = self.transform_from_graph((0, 0, p))[2]
-            if -1.8 < p < 1.8:
-                items.append(self._make_text_item(s, (2, -2, p), (0.5, 0, 0)))
-
-        return items
+        pass
 
     def _make_axes(self):
-        return Union(
-            *self._make_xy_planes(),
-            *self._make_xz_planes(),
-            *self._make_yz_planes(),
-            *self._make_axis_box(),
-            *self._make_labels(),
-            "rotate",
-            [-90, 0, 0],
-            "translate",
-            [0, 0.5, 0],
-            "no_shadow"
-        )
+        pass
 
     def _get_divs(self, start, end, div):
-        divs = []
-        n = math.ceil(start/div)*div
-        while n <= end:
-            divs.append(n)
-            n += div
-        return divs
+        pass
 
     def get(self):
         """
@@ -503,10 +328,7 @@ class Axes3d:
         Returns:
             A Vapory Union object thtat draws the axes
         """
-        self.texture = Texture(Pigment("color", get_color(self.color)), Finish("ambient", 1, "diffuse", 0))
-        self.end = [ex + s for ex, s in zip(self._extent, self._start)]
-        self.div_positions = [self._get_divs(self._start[i], self.end[i], self.divisions[i]) for i in range(3)]
-        return self._make_axes()
+        pass
 
 
 class Plot3dZofXY:
@@ -523,8 +345,7 @@ class Plot3dZofXY:
         self.line_thickness = 0.02
 
     def function(self, f):
-        self.func = f
-        return self
+        pass
 
     def grid_linestyle(self, pattern=Color(0), line_width=None):
         """
@@ -537,10 +358,7 @@ class Plot3dZofXY:
         Returns:
             self
         """
-        self.line_color = pattern
-        if line_width is not None:
-            self.line_thickness = line_width
-        return self
+        pass
 
     def fill(self, pattern=Color(0)):
         """
@@ -552,15 +370,10 @@ class Plot3dZofXY:
         Returns:
             self
         """
-        self.color = pattern
-        return self
+        pass
 
     def _convert_points(self, x, y, z):
-        self.axes.end = [ex + s for ex, s in zip(self.axes.extent, self.axes.start)]
-        x = ((x - self.axes._start[0]) * self.axes.size[0] / (self.axes.end[0] - self.axes._start[0])) + self.axes.position[0]
-        y = ((y - self.axes._start[1]) * self.axes.size[1] / (self.axes.end[1] - self.axes._start[1])) + self.axes.position[1]
-        z = ((z - self.axes._start[2]) * self.axes.size[2] / (self.axes.end[2] - self.axes._start[2])) + self.axes.position[2]
-        return x, y, z
+        pass
 
     def get(self):
         """
@@ -569,38 +382,7 @@ class Plot3dZofXY:
         Returns:
             A Vapory Union object that draws the plot
         """
-        x = np.linspace(self.start[0], self.end[0], self.steps)
-        y = np.linspace(self.start[1], self.end[1], self.steps)
-        xx, yy = np.meshgrid(x, y)
-        vf = np.vectorize(self.func)
-        ff = vf(xx, yy)
-
-        vf = np.vectorize(self._convert_points)
-        xx, yy, ff = vf(xx, yy, ff)
-
-        mesh = ["mesh {\n"]
-        for i in range(self.steps - 1):
-            for j in range(self.steps - 1):
-                mesh.append("triangle {" f"<{xx[i+1, j]}, {yy[i+1, j]}, {ff[i+1, j]}>,<{xx[i, j]}, {yy[i, j]}, {ff[i, j]}>,<{xx[i, j+1]}, {yy[i, j+1]}, {ff[i, j+1]}>"+ "}\n")
-                mesh.append("triangle {" f"<{xx[i+1, j+1]}, {yy[i+1, j+1]}, {ff[i+1, j+1]}>,<{xx[i+1, j]}, {yy[i+1, j]}, {ff[i+1, j]}>,<{xx[i, j+1]}, {yy[i, j+1]}, {ff[i, j+1]}>"+ "}\n")
-        texture = Texture(Pigment("color", get_color(self.color)), Finish("ambient", 0.5, "diffuse", 0.5))
-        mesh.append(str(texture))
-        mesh.append("rotate <-90, 0, 0> translate<0, 0.5, 0>}")
-        squares = " ".join(mesh)
-
-        grid = ["union {\n"]
-        for i in range(self.steps - 1):
-            for j in range(self.steps - 1):
-                if not j % self.grid_factor:
-                    grid.append("cylinder {" f"<{xx[i + 1, j]}, {yy[i + 1, j]}, {ff[i + 1, j]}>,<{xx[i, j]}, {yy[i, j]}, {ff[i, j]}>,{self.line_thickness}"+ "}\n")
-                if not i % self.grid_factor:
-                    grid.append("cylinder {" f"<{xx[i, j + 1]}, {yy[i, j + 1]}, {ff[i, j + 1]}>,<{xx[i, j]}, {yy[i, j]}, {ff[i, j]}>,{self.line_thickness}"+ "}\n")
-        texture = Texture(Pigment("color", get_color(self.line_color)), Finish("ambient", 1))
-        grid.append(str(texture))
-        grid.append("rotate <-90, 0, 0> translate<0, 0.5, 0>}")
-        lines = " ".join(grid)
-
-        return " ".join(("union {", squares, lines, "}"))
+        pass
 
 
 def make_povray_image(outfile, draw, width, height):
@@ -619,10 +401,7 @@ def make_povray_image(outfile, draw, width, height):
         width: int - The width of the image that will be created, in pixels.
         height: int - The height of the image that will be created, in pixels.
     """
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    scene = draw(width, height, 0, 1)
-    scene.render(outfile + '.png', width=width, height=height, antialiasing=0.001)
+    pass
 
 
 def make_povray_frame(draw, width, height):
@@ -643,11 +422,7 @@ def make_povray_frame(draw, width, height):
     Returns:
         A frame.
     """
-    scene = draw(width, height, 0, 1)
-    rgbdata = scene.render(width=width, height=height, antialiasing=0.001)
-    rgbadata = np.full((width, height, 4), 255)
-    rgbadata[:, :, :-1] = rgbdata
-    return rgbadata
+    pass
 
 
 def make_povray_frames(draw, width, height, count):
@@ -671,12 +446,7 @@ def make_povray_frames(draw, width, height, count):
     Yield:
         A lazy iterator returning a sequncve of frames. The number of frames is determined by the `count` parameter.
     """
-    for i in range(count):
-        scene = draw(width, height, i, count)
-        rgbdata = scene.render(width=width, height=height, antialiasing=0.001)
-        rgbadata = np.full((width, height, 4), 255)
-        rgbadata[:, :, :-1] = rgbdata
-        yield rgbadata
+    pass
 
 
 def example_povray_draw_function(pixel_width, pixel_height, frame_no, frame_count):
