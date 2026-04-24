@@ -9,7 +9,7 @@ from generativepy.color import Color
 class Shader():
 
     def __init__(self):
-        self.code = ''
+        pass
 
     def get_code(self):
         pass
@@ -18,65 +18,19 @@ class Shader():
 class FlatColorVertexShader(Shader):
 
     def __init__(self):
-        self.code = '''
-                #version 330
-                in vec3 in_vert;
-                in vec3 in_color;
-                out vec3 v_color;    // Goes to the fragment shader
-                uniform float z_near;
-                uniform float z_far;
-                uniform float fovy;
-                uniform float ratio;
-                uniform vec3 center;
-                uniform vec3 eye;
-                uniform vec3 up;
-                mat4 perspective() {
-                    float zmul = (-2.0 * z_near * z_far) / (z_far - z_near);
-                    float ymul = 1.0 / tan(fovy * 3.14159265 / 360);
-                    float xmul = ymul / ratio;
-                    return mat4(
-                        xmul, 0.0, 0.0, 0.0,
-                        0.0, ymul, 0.0, 0.0,
-                        0.0, 0.0, -1.0, -1.0,
-                        0.0, 0.0, zmul, 0.0
-                    );
-                }
-                mat4 lookat() {
-                    vec3 forward = normalize(center - eye);
-                    vec3 side = normalize(cross(forward, up));
-                    vec3 upward = cross(side, forward);
-                    return mat4(
-                        side.x, upward.x, -forward.x, 0,
-                        side.y, upward.y, -forward.y, 0,
-                        side.z, upward.z, -forward.z, 0,
-                        -dot(eye, side), -dot(eye, upward), dot(eye, forward), 1
-                    );
-                }
-                void main() {
-                    gl_Position = perspective() * lookat() * vec4(in_vert, 1.0);
-                    v_color = in_color;
-                }
-            '''
+        pass
 
 
 class FlatColorFragmentShader(Shader):
 
     def __init__(self):
-        self.code = '''
-                    #version 330
-                    in vec3 v_color;
-                    out vec4 f_color;
-                    void main() {
-                        f_color = vec4(v_color, 1.0);
-                    }
-            '''
+        pass
 
 
 class FlatColorProgram:
 
     def __init__(self, ctx):
-        self.program = ctx.program(vertex_shader=FlatColorVertexShader().get_code(),
-                                   fragment_shader=FlatColorFragmentShader().get_code())
+        pass
 
     def set_uniform(self, z_near=0.1, z_far=1000.0, ratio=1, fovy=20, eye=(1, 0, 0), center=(0, 0, 0), up=(0, 1, 1)):
         pass
@@ -91,13 +45,7 @@ class FlatColorProgram:
 class Triangle():
 
     def __init__(self, v0, v1, v2):
-        self.vertices = np.array([
-                # x, y, z
-                v0,
-                v1,
-                v2
-            ], dtype='f4')
-        self.Color = Color(0)
+        pass
 
     def get_flat_color(self, color):
         pass
@@ -105,8 +53,7 @@ class Triangle():
 class Triangles():
 
     def __init__(self, *args):
-        self.vertices = np.array(args, dtype='f4')
-        self.Color = Color(0)
+        pass
 
     def get_flat_color(self, color):
         pass

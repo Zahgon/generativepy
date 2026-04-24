@@ -45,7 +45,7 @@ class Pattern:
     """
 
     def __init__(self):
-        self.pattern = None
+        pass
 
 
     def get_pattern(self):
@@ -64,10 +64,7 @@ class LinearGradient(Pattern):
     """
 
     def __init__(self):
-        super().__init__()
-        self.start = (0, 0)
-        self.end = (0, 0)
-        self.stops = []
+        pass
 
     def of_points(self, start, end):
         """
@@ -142,8 +139,7 @@ class FillParameters:
             pattern: the fill `Pattern` or `Color` to use, None for default
             fill_rule: the fill rule to use, None for default.
         """
-        self.pattern = Color(0) if pattern is None else pattern
-        self.fill_rule = WINDING if fill_rule is None else fill_rule
+        pass
 
     def apply(self, ctx):
         """
@@ -203,12 +199,7 @@ class StrokeParameters:
             join: line join style, None for default.
             miter_limit: mitre limit, number, None for default
         """
-        self.pattern = Color(0) if pattern is None else pattern
-        self.line_width = 1 if line_width is None else line_width
-        self.dash = [] if dash is None else dash
-        self.cap = SQUARE if cap is None else cap
-        self.join = MITER if join is None else join
-        self.miter_limit = 10 if miter_limit is None else miter_limit
+        pass
 
     def apply(self, ctx):
         """
@@ -235,10 +226,7 @@ class FontParameters:
             slant: int - font slant. This can be `FONT_SLANT_NORMAL`, `FONT_SLANT_ITALIC` or `FONT_SLANT_OBLIQUE`, defined in the`drawing` module.
             size: number - font size. This is the *approximate* size of the characters in user space units.
         """
-        self.font = 'Arial' if font is None else font
-        self.weight = FONT_WEIGHT_NORMAL if weight is None else weight
-        self.slant = FONT_SLANT_NORMAL if slant is None else slant
-        self.size = 10 if size is None else size
+        pass
 
     def apply(self, ctx):
         """
@@ -265,11 +253,7 @@ class Shape():
         Returns:
             self
         """
-        self.ctx = ctx
-        self.extend = False
-        self.sub_path = False
-        self.final_close = False
-        self.added = False
+        pass
 
     def extend_path(self, close=False):
         """
@@ -321,7 +305,7 @@ class Shape():
         Returns:
             self
         """
-        raise NotImplementedError()
+        pass
 
     def fill(self, pattern=None, fill_rule=None):
         """
@@ -424,9 +408,7 @@ class Path(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.path = None
-        self.height = 0
+        pass
 
     def add(self):
         pass
@@ -464,11 +446,7 @@ class Rectangle(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.x = 0
-        self.y = 0
-        self.width = 0
-        self.height = 0
+        pass
 
     def add(self):
         pass
@@ -502,10 +480,7 @@ class Square(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.x = 0
-        self.y = 0
-        self.width = 0
+        pass
 
     def add(self):
         pass
@@ -537,10 +512,7 @@ class Triangle(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.a = (0, 0)
-        self.b = (0, 0)
-        self.c = (0, 0)
+        pass
 
     def add(self):
         pass
@@ -574,17 +546,7 @@ class Text(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.text = 'text'
-        self.position = (0, 0)
-        self._size = None
-        self._font = None
-        self._weight = None
-        self._slant = None
-        self.alignx = LEFT
-        self.aligny = BASELINE
-        self._flip = False
-        self._offset = (0, 0)
+        pass
 
     def add(self):
         pass
@@ -824,11 +786,7 @@ class Line(Shape):
     * A `LINE` is a line that passes through the start and end points but continues forever in both directions.
     """
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.start = (0, 0)
-        self.end = (0, 0)
-        self.extent_type = SEGMENT
-        self.infinity = 1000
+        pass
 
     def _get_start(self):
         # Get the effective start position for a full LINE
@@ -936,11 +894,7 @@ class Bezier(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.a = (0, 0)
-        self.b = (0, 0)
-        self.c = (0, 0)
-        self.d = (0, 0)
+        pass
 
     def add(self):
         pass
@@ -988,9 +942,7 @@ class Polygon(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.points = []
-        self.closed = True
+        pass
 
     def add(self):
         pass
@@ -1057,12 +1009,7 @@ class Circle(Shape):
     segment = 3
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.center = (0, 0)
-        self.radius = 0
-        self.start_angle = 0
-        self.end_angle = 2*math.pi
-        self.type = Circle.arc
+        pass
 
     def add(self):
         pass
@@ -1162,12 +1109,7 @@ class RegularPolygon(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.closed = True
-        self.centre = (0, 0)
-        self.numsides = 3
-        self.radius = 1
-        self.points = None
+        pass
 
     def add(self):
         pass
@@ -1274,13 +1216,7 @@ class Ellipse(Shape):
     segment = 3
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.center = (0, 0)
-        self.radius_x = 0
-        self.radius_y = 0
-        self.start_angle = 0
-        self.end_angle = 2*math.pi
-        self.type = Circle.arc
+        pass
 
     def add(self):
         pass
@@ -1384,15 +1320,7 @@ class Marker(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.centre = None          #Calculated centre of marker
-        self.parallel = None        #Unit vector pointing from start to end
-        self.perpendicular = None   #Unit vector perpendicular to self.parallel
-        self.draw_function = None
-        self.type = None
-        self.size = None
-        self.count = None
-        self.gap = None
+        pass
 
     def of_points(self, start, end, position=0.5):
         """
@@ -1521,14 +1449,7 @@ class AngleMarker(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.a = (0, 0)
-        self.b = (0, 0)
-        self.c = (0, 0)
-        self.radius = 8
-        self.count = 1
-        self.gap = 2
-        self.right_angle = False
+        pass
 
     def add(self):
         pass
@@ -1625,12 +1546,7 @@ class TickMarker(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.a = (0, 0)
-        self.b = (0, 0)
-        self.length = 4
-        self.count = 1
-        self.gap = 1
+        pass
 
     def add(self):
         pass
@@ -1706,12 +1622,7 @@ class ParallelMarker(Shape):
     """
 
     def __init__(self, ctx):
-        super().__init__(ctx)
-        self.a = (0, 0)
-        self.b = (0, 0)
-        self.length = 4
-        self.count = 1
-        self.gap = 1
+        pass
 
     def add(self):
         pass
@@ -1824,10 +1735,7 @@ class Image():
         Returns:
             self
         """
-        self.ctx = ctx
-        self.image = None
-        self.position = (0, 0)
-        self.scale_factor = 1
+        pass
 
     @staticmethod
     def load_image(filename):
@@ -1923,15 +1831,7 @@ class Turtle():
         Returns:
             self
         """
-        self.ctx = ctx
-        self.heading = 0
-        self.x = 0
-        self.y = 0
-        self.color = itertools.cycle((Color(0),))
-        self.line_width = 1
-        self.dash = []
-        self.cap = SQUARE
-        self.stack = []
+        pass
 
     def push(self):
         """
@@ -2077,19 +1977,13 @@ class Transform():
         Returns:
             self
         """
-        self.ctx = ctx
-        self.ctx.save()
-        self.active = True
+        pass
 
     def __enter__(self):
-        return self
+        pass
 
     def __exit__(self, exc_type, exc_val, exc_tb):
-        if self.active:
-            self.ctx.restore()
-            self.active = False
-        else:
-            raise RuntimeError('Transform exit called twice')
+        pass
 
     def scale(self, sx, sy, centre=(0, 0)):
         """

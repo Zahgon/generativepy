@@ -102,62 +102,52 @@ class Matrix():
         pass
 
     def __init__(self, xx, xy, xt, yx, yy, yt):
-        self.matrix = (xx, xy, xt, yx, yy, yt)
+        pass
 
     def __iter__(self):
-        return iter(self.matrix)
+        pass
 
     def __len__(self):
-        return len(self.matrix)
+        pass
 
     def __getitem__(self, index):
-        return self.matrix[index]
+        pass
 
     def __eq__(self, other):
-        return all([isclose(a, b) for a, b in zip(self, other)])
+        pass
 
     def __neg__(self):
-        return self * -1
+        pass
 
     def __add__(self, other):
-        return Matrix(*[a + b for a, b in zip(self, other)])
+        pass
 
     def __sub__(self, other):
         # add the negative of `other`
-        return self + (-other)
+        pass
 
     def __mul__(self, other):
         # matrix * scalar
-        if isinstance(other, (int, float)):
-            return Matrix(*[other * a for a in self])
-        if isinstance(other, Matrix):
-            return Matrix.multiply(self, other)
-        return NotImplemented
+        pass
 
     def __rmul__(self, other):
-        return self.__mul__(other)
+        pass
 
     def __truediv__(self, other):
 
         # matrix / scalar
-        if isinstance(other, (int, float)):
-            return Matrix(*[a / other for a in self])
-        else:
-            return NotImplemented
+        pass
 
     def __floordiv__(self, other):
 
         # matrix // scalar
-        if isinstance(other, (int, float)):
-            return Matrix(*[a // other for a in self])
-        else:
-            return NotImplemented
+        pass
 
     def __repr__(self):
-        return "Matrix({0}, {1}, {2}, {3}, {4}, {5})".format(*self.matrix)
+        pass
 
     def __str__(self):
-        return repr(self)
+        pass
 
 
 class Vector():
@@ -205,12 +195,7 @@ class Vector():
         Returns:
             Self
         """
-        if len(args) == 1 and hasattr(args[0], "__iter__") and len(args[0]) == 2:
-            self.coords = tuple(args[0])
-        elif len(args) == 2 and isinstance(args[0], (int, float)) and isinstance(args[1], (int, float)):
-            self.coords = tuple(args)
-        else:
-            raise ValueError("Vector requires a sequence of length 2, or 2 numbers")
+        pass
 
     def transform(self, m):
         """
@@ -282,62 +267,47 @@ class Vector():
         Returns:
             New rotated vector
         """
-
-        return Vector((1 - factor) * self.x + factor * other.x, (1 - factor) * self.y + factor * other.y)
+        pass
 
     def __iter__(self):
-        return iter(self.coords)
+        pass
 
     def __len__(self):
-        return len(self.coords)
+        pass
 
     def __getitem__(self, index):
-        return self.coords[index]
+        pass
 
     def __eq__(self, other):
-        return isclose(self.x, other.x) and isclose(self.y, other.y)
+        pass
 
     def __neg__(self):
-        return self * -1
+        pass
 
     def __add__(self, other):
-        return Vector(self.x + other.x, self.y + other.y)
+        pass
 
     def __sub__(self, other):
         # add the negative of `other`
-        return self + (-other)
+        pass
 
     def __mul__(self, other):
 
         # vector * scalar
-        if isinstance(other, (int, float)):
-            return Vector(other * self.x, other * self.y)
-        if isinstance(other, Vector):
-            return self.x*other.x + self.y*other.y
-        return NotImplemented
+        pass
 
     def __rmul__(self, other):
-        if isinstance(other, (int, float)):
-            return self.__mul__(other)
-        if isinstance(other, Matrix):
-            return Vector.matrix_premultiply(other, self)
-        return NotImplemented
+        pass
 
     def __truediv__(self, other):
 
         # vector / scalar
-        if isinstance(other, (int, float)):
-            return Vector(self.x / other, self.y / other)
-        else:
-            return NotImplemented
+        pass
 
     def __floordiv__(self, other):
 
         # vector / scalar
-        if isinstance(other, (int, float)):
-            return Vector(self.x // other, self.y // other)
-        else:
-            return NotImplemented
+        pass
 
     @property
     def x(self):
@@ -376,10 +346,10 @@ class Vector():
 
     # String representation
     def __repr__(self):
-        return "Vector({0}, {1})".format(self.x, self.y)
+        pass
 
     def __str__(self):
-        return repr(self)
+        pass
 
 class Vector3:
     """
@@ -396,17 +366,7 @@ class Vector3:
         Returns:
             Self
         """
-        if len(args) == 1 and hasattr(args[0], "__iter__") and len(args[0]) == 3:
-            self.coords = tuple(args[0])
-        elif (
-            len(args) == 3
-            and isinstance(args[0], (int, float))
-            and isinstance(args[1], (int, float))
-            and isinstance(args[2], (int, float))
-        ):
-            self.coords = tuple(args)
-        else:
-            raise ValueError("Vector3 requires a sequence of length 3, or 3 numbers")
+        pass
 
     def lerp(self, other, factor):
         """
@@ -427,62 +387,47 @@ class Vector3:
         Returns:
             New rotated vector
         """
-
-        return Vector3(
-            (1 - factor) * self.x + factor * other.x,
-            (1 - factor) * self.y + factor * other.y,
-            (1 - factor) * self.z + factor * other.z,
-        )
+        pass
 
     def __iter__(self):
-        return iter(self.coords)
+        pass
 
     def __len__(self):
-        return len(self.coords)
+        pass
 
     def __getitem__(self, index):
-        return self.coords[index]
+        pass
 
     def __eq__(self, other):
-        return isclose(self.x, other.x) and isclose(self.y, other.y)
+        pass
 
     def __neg__(self):
-        return self * -1
+        pass
 
     def __add__(self, other):
-        return Vector3(self.x + other.x, self.y + other.y, self.z + other.z)
+        pass
 
     def __sub__(self, other):
         # add the negative of `other`
-        return self + (-other)
+        pass
 
     def __mul__(self, other):
 
         # vector * scalar
-        if isinstance(other, (int, float)):
-            return Vector3(other * self.x, other * self.y, other * self.z)
-        return NotImplemented
+        pass
 
     def __rmul__(self, other):
-        if isinstance(other, (int, float)):
-            return self.__mul__(other)
-        return NotImplemented
+        pass
 
     def __truediv__(self, other):
 
         # vector / scalar
-        if isinstance(other, (int, float)):
-            return Vector3(self.x / other, self.y / other, self.z / other)
-        else:
-            return NotImplemented
+        pass
 
     def __floordiv__(self, other):
 
         # vector / scalar
-        if isinstance(other, (int, float)):
-            return Vector3(self.x // other, self.y // other, self.z // other)
-        else:
-            return NotImplemented
+        pass
 
     @property
     def x(self):
@@ -507,9 +452,9 @@ class Vector3:
 
     # String representation
     def __repr__(self):
-        return "Vector3({0}, {1}, {2})".format(self.x, self.y, self.z)
+        pass
 
     def __str__(self):
-        return repr(self)
+        pass
 
 

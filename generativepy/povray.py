@@ -37,10 +37,7 @@ class Camera3d:
     """
 
     def __init__(self):
-        self.x = 5
-        self.y = 0
-        self.z = 0
-        self.lookat = (0, 0, 0)
+        pass
 
     def position(self, x, y, z):
         """
@@ -94,7 +91,7 @@ class Lights3d:
     Creates a set of lights for the scene.
     """
     def __init__(self):
-        self.lights = ()
+        pass
 
     def standard(self, color=Color(1)):
         """
@@ -133,9 +130,7 @@ class Scene3d:
     """
 
     def __init__(self):
-        self.camera_item = None
-        self.background_color = Color(1)
-        self.content = []
+        pass
 
     def camera(self, camera):
         """
@@ -180,17 +175,7 @@ class Axes3d:
     """
 
     def __init__(self):
-        self.position = (-2,)*3
-        self.size = (4,)*3
-        self._start = (-2,) * 3
-        self.end = None
-        self._extent = (4,) * 3
-        self.divisions = (0.5,)*3
-        self.div_positions = None
-        self.axis_thickness = 0.02
-        self.color = Color("blue").light1
-        self.texture = None
-        self.division_formatters = (None,)*3
+        pass
 
     @property
     def start(self):
@@ -334,15 +319,7 @@ class Axes3d:
 class Plot3dZofXY:
 
     def __init__(self, axes):
-        self.axes = axes
-        self.start = (axes.start[0], axes.start[1])
-        self.end = (axes.extent[0] + axes.start[0], axes.extent[1] + axes.start[1])
-        self.steps = 40
-        self.grid_factor = 5
-        self.func = lambda x, y: math.cos(math.sqrt((x**2 + y**2))*2)
-        self.color = Color("lightgreen")
-        self.line_color = Color("green")
-        self.line_thickness = 0.02
+        pass
 
     def function(self, f):
         pass

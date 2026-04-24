@@ -220,26 +220,7 @@ class Color():
         Returns:
             A `Color` object.
         """
-
-        if len(args) == 1:
-            if args[0] in cssColors:
-                self.color = tuple([x/255 for x in cssColors[args[0]]]) + (1,)
-            else:
-                g = Color.clamp(args[0])
-                self.color = (g,)*3 + (1,)
-        elif len(args) == 2:
-            if args[0] in cssColors:
-                self.color = tuple([x/255 for x in cssColors[args[0]]]) + (args[1],)
-            else:
-                g = Color.clamp(args[0])
-                a = Color.clamp(args[1])
-                self.color = (g,) * 3 + (a,)
-        elif len(args) == 3:
-            self.color = tuple([Color.clamp(x) for x in args]) + (1,)
-        elif len(args) == 4:
-            self.color = tuple([Color.clamp(x) for x in args])
-        else:
-            raise ValueError("Color takes 1, 2, 3 or 4 arguments")
+        pass
 
     @staticmethod
     def of_hsl(h, s, l):
@@ -493,13 +474,7 @@ class Color():
         Returns:
             The new `Color`.
         """
-        """
-        """
-        factor = Color.clamp(factor)
-        col1 = self.rgba
-        col2 = other.rgba
-        col = [x*(1-factor) + y*factor for x, y in zip(col1, col2)]
-        return Color(*col)
+        pass
 
     def as_rgbstr(self):
         """
@@ -530,20 +505,13 @@ class Color():
 
     @staticmethod
     def clamp(v):
-        try:
-            v = min(1, max(0, v)) #Clamp v between 0 and 1
-        except Exception as e:
-            raise ValueError('Numerical value required') from e
-        return v
+        pass
 
     def __str__(self):
-        return 'rgba' + str(self.color)
+        pass
 
     def __getitem__(self, i):
-        if i < 4:
-            return self.color[i]
-        else:
-            raise IndexError()
+        pass
 
 
 def make_colormap(length, colors, bands=None):
@@ -562,40 +530,7 @@ def make_colormap(length, colors, bands=None):
     Returns:
         A list of `Color` objects.
     """
-
-    color_count = len(colors)
-
-    # Check parameters
-    if length <= 0:
-        raise ValueError('length must be > 0')
-    if color_count < 2:
-        raise ValueError('colors list must have at least 2 elements')
-    if not bands:
-        bands = [1]*(color_count - 1)
-    if color_count != len(bands) + 1:
-        raise ValueError('colors list must be exactly 1 longer than bands list')
-
-
-    band_total = sum(bands)
-    band_breakpoints = [int(x*length/band_total) for x in itertools.accumulate(bands)]
-
-    current_colour = 0
-    band_index = 0
-    colormap = [None]*length
-    band_size = []
-    for i in range(length):
-        while band_breakpoints[current_colour] <= i:
-            band_size.append(band_index)
-            current_colour += 1
-            band_index = 0
-        colormap[i] = (current_colour, band_index)
-        band_index += 1
-    band_size.append(band_index)
-
-    colormap = [colors[col].lerp(colors[col+1], band/(band_size[col]-1))
-                for col, band in colormap ]
-
-    return colormap
+    pass
 
 ## Colour schemes
 
@@ -605,19 +540,7 @@ class ArtisticColorScheme:
     """
 
     def __init__(self):
-        self._RED = Color(0.941, 0.234, 0.125)
-        self._BLUE = Color(0.250, 0.336, 0.629)
-        self._GREEN = Color(0.250, 0.629, 0.336)
-        self._YELLOW = Color(0.840, 0.598, 0.133)
-        self._MAGENTA = Color(0.840, 0.133, 0.598)
-        self._ORANGE = Color("orangered")
-        self._CYAN = Color(0.250, 0.629 , 0.629)
-        self._STEEL = Color(0.770, 0.793, 0.887)
-        self._CREAM = Color(0.934, 0.883, 0.727)
-        self._LIME = Color(0.727, 0.934, 0.727)
-        self._BLACK = Color(0.2)
-        self._GREY = Color(0.4)
-        self._WHITE = Color(1)
+        pass
 
     @property
     def RED(self):
@@ -677,17 +600,7 @@ class DarkColorScheme:
     """
 
     def __init__(self):
-        self._BACKGROUND = Color(0.2)
-        self._RED = Color("firebrick")
-        self._GREEN = Color("mediumseagreen")
-        self._BLUE = Color("steelblue")
-        self._WHITE = Color(0.8)
-        self._GREY = Color(0.5)
-        self._BLACK = Color(0)
-        self._YELLOW = Color("darkkhaki")
-        self._CYAN = Color("darkturquoise")
-        self._MAGENTA = Color("orchid")
-        self._ORANGE = Color("orangered")
+        pass
 
     @property
     def BACKGROUND(self):
@@ -741,28 +654,7 @@ class BookColorScheme:
     """
 
     def __init__(self):
-        self._BACKGROUND = Color(1)
-        self._WHITE = Color(1)
-        self._GREY = Color(0.5)
-        self._BLACK = Color(0.2)
-        s = 0.6
-        l = 0.4
-        self._RED = Color.of_hsl(0/6, 0.8, l)
-        self._GREEN = Color.of_hsl(2/6, s, l)
-        self._BLUE = Color.of_hsl(4/6, s, l)
-        self._CYAN = Color.of_hsl(3/6, s, l)
-        self._MAGENTA = Color.of_hsl(5/6, s, l)
-        self._YELLOW = Color.of_hsl(1/6, 0.8, 0.35)
-        self._ORANGE = Color.of_hsl(0.5/6, 0.8, 0.35)
-        s = 0.6
-        l = 0.8
-        self._REDFILL = Color.of_hsl(0/6, 0.8, l)
-        self._GREENFILL = Color.of_hsl(2/6, s, l)
-        self._BLUEFILL = Color.of_hsl(4/6, s, l)
-        self._CYANFILL = Color.of_hsl(3/6, s, l)
-        self._MAGENTAFILL = Color.of_hsl(5/6, s, l)
-        self._YELLOWFILL = Color.of_hsl(1/6, 0.8, l)
-        self._ORANGEFILL = Color.of_hsl(0.5/6, 0.8, 0.75)
+        pass
 
     @property
     def BACKGROUND(self):

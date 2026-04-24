@@ -20,14 +20,7 @@ def correct_pycairo_byte_order(array, channels):
     Returns:
         Converted array (will be original array if no conversion needed).
     """
-
-    if sys.byteorder == 'little' and array.ndim == 3:
-        if channels==3:
-            array[:, :, [0, 1, 2]] = array[:, :, [2, 1, 0]]
-        elif channels==4:
-            array[:, :, [0, 1, 2, 3]] = array[:, :, [2, 1, 0, 3]]
-
-    return array
+    pass
 
 def temp_file(*names):
     """
@@ -41,9 +34,7 @@ def temp_file(*names):
     Returns:
         Full file path as a string.
     """
-
-    folder = tempfile.gettempdir()
-    return os.path.join(folder, *names)
+    pass
 
 
 

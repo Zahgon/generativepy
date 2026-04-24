@@ -46,20 +46,7 @@ class Scaler:
         Returns:
             A `Scaler` object
         """
-
-        self.pixel_width = pixel_width
-        self.pixel_height = pixel_height
-        self.startx = startx
-        self.starty = starty
-        self.width = width
-        self.height = height
-        if not height and not width:
-            self.width = pixel_width
-            self.height = pixel_height
-        elif not height:
-            self.height = self.width * pixel_height / pixel_width
-        elif not width:
-            self.width = self.height * pixel_width / pixel_height
+        pass
 
     def device_to_user(self, device_x, device_y):
         """

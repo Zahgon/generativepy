@@ -18,12 +18,7 @@ def set_frame_rate(rate):
     Args:
         rate: number - Number of frames per second
     """
-    global _FRAME_RATE
-    if not isinstance(rate, (int, float)):
-        raise ValueError('Frame rate must be a numeric value')
-    if rate < 1:
-        raise ValueError('Frame rate must be one or greater')
-    _FRAME_RATE = rate
+    pass
 
 class Tween():
     '''
@@ -54,10 +49,7 @@ class Tween():
         Returns:
             self
         """
-        self.check_value(value, None)
-        self.frames = []
-        self.previous = value
-        self.nextFrame = 0
+        pass
 
     def wait(self, time):
         """
@@ -69,9 +61,7 @@ class Tween():
         Returns:
             self
         """
-        count = self.check_and_convert_time(time, len(self.frames))
-        self.frames.extend([self.previous for i in range(count)])
-        return self
+        pass
 
     def wait_d(self, time):
         """
@@ -165,34 +155,25 @@ class Tween():
         pass
 
     def __getitem__(self, key):
-        return self.get(key)
+        pass
 
     def __next__(self):
-        if self.nextFrame >= len(self.frames):
-            raise StopIteration()
-        frame = self.get(self.nextFrame)
-        self.nextFrame += 1
-        return frame
+        pass
 
     def __iter__(self):
-        return self
+        pass
 
     def check_value(self, value, previous):
         pass
 
     def check_and_convert_time(self, time, current):
-        if not isinstance(time, (int, float)):
-            raise ValueError('time must be a number')
-        count = int(_FRAME_RATE*time)
-        if count < current:
-            raise ValueError('New time must not be less than previous time')
-        return count - current
+        pass
 
     def check_and_convert_time_d(self, time):
         pass
 
     def __len__(self):
-        return len(self.frames)
+        pass
 
 
 class TweenVector(Tween):
@@ -208,8 +189,7 @@ class TweenVector(Tween):
     '''
 
     def __init__(self, value=(0, 0)):
-        self.check_value(value, None)
-        Tween.__init__(self, value)
+        pass
 
     def to(self, value, time):
         """
@@ -274,7 +254,7 @@ class TweenVector(Tween):
 
 
 def ease_linear():
-    return lambda x: x
+    pass
 
 
 def ease_in_harm():

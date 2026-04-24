@@ -67,11 +67,7 @@ class Axes:
 
     def __init__(self, ctx, position, width, height, appearance=None):
 
-        self.ctx = ctx
-        self.position = position
-        self.width = width
-        self.height = height
-        self.appearance = dataclasses.replace(appearance) if appearance is not None else AxesAppearance()
+        pass
 
     def of_start(self, start):
         '''
@@ -373,10 +369,7 @@ class Plot(Shape):
     '''
 
     def __init__(self, axes):
-        super().__init__(axes.ctx)
-        self.axes = axes
-        self.points = []
-        self.closed = False
+        pass
 
     def add(self):
         pass
@@ -473,13 +466,7 @@ class Scatter:
     '''
 
     def __init__(self, axes):
-        self.axes = axes
-        self.ctx = axes.ctx
-        self.stroke_params = StrokeParameters()
-        self.fill = FillParameters()
-        self.point_style = POINT_CIRCLE
-        self.point_size = 4
-        self.line_style = SCATTER_NO_LINE
+        pass
 
     def with_line_style(self, style=SCATTER_NO_LINE, pattern=Color(0), line_width=1, dash=None, cap=SQUARE, join=MITER, miter_limit=None):
         """

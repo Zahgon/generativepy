@@ -38,9 +38,7 @@ def normalise_array(array):
         no normalisation was required).
 
     """
-    if array.ndim == 3 and array.shape[2] == 1:
-        return np.squeeze(array, axis=2)
-    return array
+    pass
 
 def duplicate_frame(frame, count):
     """
@@ -63,11 +61,7 @@ def save_frame(outfile, frame):
         outfile: str - full name and path of the file (.png extension optional)
         frame: numpy array - the frame
     """
-
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    image = Image.fromarray(normalise_array(frame))
-    image.save(outfile + '.png')
+    pass
 
 def save_frames(outfile, frames):
     """
@@ -77,12 +71,7 @@ def save_frames(outfile, frames):
         outfile: str - base name and path of the file (.png extension optional).
         frames: numpy arrays - the sequence of frames.
     """
-
-    if outfile.lower().endswith('.png'):
-        outfile = outfile[:-4]
-    for i, frame in enumerate(frames):
-        image = Image.fromarray(normalise_array(frame))
-        image.save(outfile + str(i).zfill(8) + '.png')
+    pass
 
 
 def create_videoclip(frames, duration, frame_rate, audio_in=None):
@@ -110,10 +99,7 @@ class MovieBuilder():
         Args:
             frame_rate: number - frame rate, frames per second.
         """
-        self.frame_rate = frame_rate
-        self.frame_sources = []
-        self.audio_files = []
-        self.duration = []
+        pass
 
     def add_scene(self, frame_source_duration, audio_file=None):
         """

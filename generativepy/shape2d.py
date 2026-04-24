@@ -39,7 +39,7 @@ class Points:
         Args:
             points: tuple of tuples - the points to include.
         """
-        self.points = tuple(Vector(p) for p in points)
+        pass
 
     def transform(self, m):
         """
@@ -91,27 +91,23 @@ class Points:
         pass
 
     def __iter__(self):
-        return iter(self.points)
+        pass
 
     def __len__(self):
-        return len(self.points)
+        pass
 
     def __getitem__(self, index):
-        return self.points[index]
+        pass
 
     def __eq__(self, other):
-        if len(self) != len(other):
-            return False
-        return all([a == b for a, b in zip(self, other)])
+        pass
 
     def __rmul__(self, other):
-        if isinstance(other, Matrix):
-            return Points(Vector.matrix_premultiply(other, p) for p in self.points)
-        return NotImplemented
+        pass
 
     def __repr__(self):
-        return "Points(" + ", ".join((str(p) for p in self.points)) + ")"
+        pass
 
     def __str__(self):
-        return repr(self)
+        pass
 

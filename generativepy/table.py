@@ -28,11 +28,7 @@ class TableLayout():
         Returns:
             self
         """
-        self.position = position
-        self.rows = [100]
-        self.cols = [100]
-        self.row_pos = [0, 100]
-        self.col_pos = [0, 100]
+        pass
 
     def of_rows_cols(self, rows, cols):
         """
@@ -87,9 +83,7 @@ class Table:
         Returns:
             self
         """
-        self.ctx = ctx
-        self.appearance = TableAppearance()
-        self.table_layout = TableLayout(position)
+        pass
 
     def of_rows_cols(self, rows, cols):
         """

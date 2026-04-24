@@ -29,18 +29,7 @@ class Plot3dZofXY():
         Returns:
             self
         """
-        self.plt = plt
-        self.width = width
-        self.height = height
-        self.function = lambda x, y: 0
-        self.start = (-5, -5, -5)
-        self.extent = (10, 10, 10)
-        self.divisions = (1, 1, 1)
-        self.precision = 100
-        self.cmap = cm.plasma
-        self.elev = 30
-        self.azim = -60
-        self.contour_plot = True
+        pass
 
     def of(self, function):
         pass
